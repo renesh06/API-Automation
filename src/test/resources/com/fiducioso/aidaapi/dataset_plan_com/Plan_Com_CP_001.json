@@ -1,0 +1,5245 @@
+{
+    "request": {
+        "version": 1,
+        "household": {
+            "id": "/institution_household/m4nn1ng",
+            "displayName": "Brady",
+            "members": [
+                {
+                    "id": "/member/lisa",
+                    "firstName": "lisa",
+                    "lastName": "brady",
+                    "birthYear": 1960,
+                    "birthMonth": 7,
+                    "birthDayOfMonth": 4,
+                    "gender": "F",
+                    "retirementAge": 64,
+                    "lifespanAge": 95
+                }
+            ],
+            "preferences": {
+                "maxAnnuitization": 40,
+                "riskMappedPortfolioId": "/portfolio/conservative_20_80"
+            },
+            "preRetirements": [
+                {
+                    "memberId": "/member/lisa",
+                    "salaryAnnualAmount": 100000,
+                    "savings": [
+                        {
+                            "taxType": "tax_deferred",
+                            "annualAmount": 10000
+                        },
+                        {
+                            "employerContribution": true,
+                            "annualAmount": 10000
+                        },
+                        {
+                            "taxType": "taxable",
+                            "annualAmount": 10000
+                        },
+                        {
+                            "taxType": "tax_free",
+                            "annualAmount": 0
+                        }
+                    ]
+                }
+            ],
+            "expenses": [
+                {
+                    "id": "/expense/base",
+                    "desiredSpending": true,
+                    "type": "living",
+                    "frequency": "annual",
+                    "amount": 20000,
+                    "start": {
+                        "type": "event",
+                        "event": "plan_start"
+                    },
+                    "duration": {
+                        "type": "event",
+                        "event": "plan_horizon"
+                    },
+                    "variation": {
+                        "type": "phased"
+                    },
+                    "displayName": "Essential"
+                }
+            ],
+            "socialSecurity": [
+                {
+                    "memberId": "/member/lisa",
+                    "maritalStatus": "single",
+                    "alreadyFiled": false,
+                    "PIA": 1000
+                }
+            ],
+            "accounts": [
+                {
+                    "id": "/account/savings",
+                    "taxType": "taxable",
+                    "displayName": "Cash",
+                    "balance": 200000,
+                    "costBasis": 10,
+                    "heldAway": false
+                },
+                {
+                    "id": "/account/rollover_ira1",
+                    "taxType": "tax_deferred",
+                    "displayName": "Rollover IRA1",
+                    "memberId": "/member/lisa",
+                    "balance": 800000,
+                    "rmdWithdrawalMethodology": "cumulative_sequential",
+                    "heldAway": false
+                },
+                {
+                    "id": "/account/roth1",
+                    "taxType": "tax_free",
+                    "displayName": "lisa_Roth",
+                    "memberId": "/member/lisa",
+                    "balance": 100000,
+                    "heldAway": false
+                }
+            ]
+        },
+        "strategies": {
+            "socialSecurity": {
+                "optimizationType": "one_of",
+                "options": [
+                    {
+                        "id": "/social_security/claim_ASAP",
+                        "strategyType": "built_in",
+                        "builtInStrategy": "claim_at",
+                        "displayName": "Take ASAP",
+                        "memberData": [
+                            {
+                                "memberId": "/member/lisa",
+                                "claimAtMonths": 768
+                            }
+                        ]
+                    }
+                ]
+            },
+            "investments": {
+                "optimizationType": "one_of",
+                "options": [
+                    {
+                        "id": "/investments/fixed_conservative_30",
+                        "strategyType": "built_in",
+                        "builtInStrategy": "fixed",
+                        "displayName": "Very Conservative",
+                        "portfolioId": "/portfolio/conservative_20_80"
+                    }
+                ]
+            },
+            "taxTargetedDisbursals": {
+                "optimizationType": "one_of",
+                "options": [
+                    {
+                        "id": "/tax_targeted_disbursal/none",
+                        "strategyType": "none",
+                        "displayName": "None"
+                    },
+                    {
+                        "id": "/tax_targeted_disbursal/20",
+                        "strategyType": "full_conversion",
+                        "displayName": "Tax 20%",
+                        "targetedTaxRate": 20
+                    },
+                    {
+                        "id": "/tax_targeted_disbursal/30",
+                        "strategyType": "use_for_income",
+                        "displayName": "Tax 30%",
+                        "targetedTaxRate": 30
+                    }
+                ]
+            },
+            "taxableAccountDisbursals": {
+                "optimizationType": "one_of",
+                "options": [
+                    {
+                        "strategyType": "built_in",
+                        "builtInStrategy": "simple"
+                    }
+                ]
+            },
+            "withdrawalOrder": {
+                "optimizationType": "one_of",
+                "options": [
+                    {
+                        "strategyType": "built_in",
+                        "builtInStrategy": "tf_td_t"
+                    }
+                ]
+            }
+        },
+        "plan": {
+            "name": "Current",
+            "safeIncome": false,
+            "desiredPostTaxAnnualSpendingAmount": 10000,
+            "parameters": {
+                "useFederalTaxBracket": true,
+                "stateEffectiveTaxRate": 10,
+                "legacyEffectiveTaxRate": 0,
+                "planStartYear": 2021,
+                "planStartMonth": 1,
+                "cmaId": "/cma/nm/20200415"
+            }
+        }
+    },
+    "effectiveParameters": {
+        "useFederalTaxBracket": true,
+        "federalTaxBracketYear": 2020,
+        "stateEffectiveTaxRate": 10,
+        "legacyEffectiveTaxRate": 0,
+        "planStartYear": 2021,
+        "cmaId": "/cma/nm/20200415"
+    },
+    "metrics": {
+        "successRate": 0.98,
+        "netLegacy": 1941989,
+        "cumulativeShortfall": 0,
+        "shortfallYears": 0,
+        "selectedScenarioPath": 610
+    },
+    "strategy": {
+        "socialSecurity": {
+            "optimizationType": "one_of",
+            "options": [
+                {
+                    "id": "/social_security/claim_ASAP",
+                    "strategyType": "built_in",
+                    "builtInStrategy": "claim_at",
+                    "displayName": "Take ASAP",
+                    "memberData": [
+                        {
+                            "memberId": "/member/lisa",
+                            "claimAtMonths": 768
+                        }
+                    ]
+                }
+            ]
+        },
+        "investments": {
+            "optimizationType": "one_of",
+            "options": [
+                {
+                    "id": "/investments/fixed_conservative_30",
+                    "strategyType": "built_in",
+                    "builtInStrategy": "fixed",
+                    "displayName": "Very Conservative",
+                    "portfolioId": "/portfolio/conservative_20_80"
+                }
+            ]
+        },
+        "taxTargetedDisbursals": {
+            "optimizationType": "one_of",
+            "options": [
+                {
+                    "id": "/tax_targeted_disbursal/20",
+                    "strategyType": "full_conversion",
+                    "displayName": "Tax 20%",
+                    "targetedTaxRate": 20
+                }
+            ]
+        },
+        "withdrawalOrder": {
+            "optimizationType": "one_of",
+            "options": [
+                {
+                    "strategyType": "built_in",
+                    "builtInStrategy": "tf_td_t"
+                }
+            ]
+        }
+    },
+    "summary": "This plan invests in the Conservative (20/80) portfolio and uses the Take ASAP strategy for Social Security benefits.This plan makes discretionary disbursals from Qualified accounts targeting a 20% effective tax rate, which are fully converted to Roth accounts.",
+    "name": "Current",
+    "output": {
+        "horizon": 35,
+        "real": {
+            "expenses": [
+                {
+                    "expenseId": "/expense/base",
+                    "amount": [
+                        0,
+                        0,
+                        0,
+                        0,
+                        10000,
+                        10000,
+                        10000,
+                        10000,
+                        10000,
+                        10000,
+                        10000,
+                        10000,
+                        10000,
+                        10000,
+                        10000,
+                        10000,
+                        8700,
+                        8700,
+                        8700,
+                        8700,
+                        8700,
+                        8700,
+                        8700,
+                        8700,
+                        8700,
+                        8700,
+                        8300,
+                        8300,
+                        8300,
+                        8300,
+                        8300,
+                        8300,
+                        8300,
+                        8300,
+                        8300
+                    ]
+                }
+            ],
+            "income": [
+                {
+                    "type": "pre_tax_income",
+                    "amount": [
+                        0,
+                        0,
+                        0,
+                        0,
+                        35075,
+                        49413,
+                        27112,
+                        28972,
+                        30602,
+                        26142,
+                        21532,
+                        21240,
+                        22417,
+                        23395,
+                        23740,
+                        24032,
+                        26209,
+                        26464,
+                        26943,
+                        27929,
+                        29561,
+                        30726,
+                        25744,
+                        31179,
+                        32232,
+                        37549,
+                        39159,
+                        35537,
+                        35739,
+                        38750,
+                        33703,
+                        34344,
+                        30519,
+                        33753,
+                        35796
+                    ]
+                }
+            ],
+            "accounts": [
+                {
+                    "accountId": "/account/savings",
+                    "balance": [
+                        210000,
+                        218671,
+                        238418,
+                        256593,
+                        258549,
+                        261859,
+                        281584,
+                        291599,
+                        307719,
+                        322493,
+                        334462,
+                        375457,
+                        390423,
+                        404255,
+                        423296,
+                        429988,
+                        452269,
+                        467317,
+                        484648,
+                        516336,
+                        565439,
+                        598821,
+                        605459,
+                        646132,
+                        689198,
+                        753595,
+                        822410,
+                        879806,
+                        921269,
+                        958345,
+                        992061,
+                        1009302,
+                        1011107,
+                        1025982,
+                        1026154
+                    ],
+                    "withdrawal": [
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+                    "deposit": [
+                        10000,
+                        10000,
+                        10000,
+                        10000,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        21131,
+                        19433,
+                        17979,
+                        17607,
+                        16442,
+                        14526,
+                        14177,
+                        13623,
+                        13459,
+                        13631,
+                        13254,
+                        17215,
+                        12862,
+                        12697,
+                        9388,
+                        9800,
+                        14498,
+                        14493,
+                        11160,
+                        15453,
+                        13407,
+                        15159,
+                        10103,
+                        5889
+                    ]
+                },
+                {
+                    "accountId": "/account/rollover_ira1",
+                    "balance": [
+                        820000,
+                        834811,
+                        892022,
+                        942609,
+                        949792,
+                        836703,
+                        850784,
+                        822375,
+                        809938,
+                        812373,
+                        815948,
+                        806160,
+                        764321,
+                        724430,
+                        695253,
+                        648363,
+                        628922,
+                        599092,
+                        572878,
+                        562639,
+                        567700,
+                        553528,
+                        510392,
+                        499395,
+                        487539,
+                        489115,
+                        488058,
+                        473082,
+                        446952,
+                        419216,
+                        387649,
+                        350995,
+                        310273,
+                        277480,
+                        243849
+                    ],
+                    "withdrawal": [
+                        0,
+                        0,
+                        0,
+                        0,
+                        125248,
+                        48947,
+                        58666,
+                        57902,
+                        36450,
+                        26575,
+                        25477,
+                        32771,
+                        32250,
+                        31773,
+                        31747,
+                        30874,
+                        31135,
+                        31041,
+                        30966,
+                        31788,
+                        33592,
+                        34381,
+                        33359,
+                        34441,
+                        35329,
+                        37337,
+                        39360,
+                        40434,
+                        40632,
+                        40309,
+                        39556,
+                        38152,
+                        36078,
+                        34257,
+                        32085
+                    ],
+                    "deposit": [
+                        20000,
+                        20000,
+                        20000,
+                        20000,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+                    "taxTargetedDisbursal": [
+                        0,
+                        0,
+                        0,
+                        0,
+                        125248,
+                        48947,
+                        58666,
+                        57902,
+                        36450,
+                        26575,
+                        25477,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0
+                    ]
+                },
+                {
+                    "accountId": "/account/roth1",
+                    "balance": [
+                        100000,
+                        99367,
+                        103796,
+                        107355,
+                        82699,
+                        169193,
+                        213374,
+                        260269,
+                        311558,
+                        346424,
+                        373924,
+                        421608,
+                        416593,
+                        412169,
+                        413631,
+                        404103,
+                        411391,
+                        412183,
+                        415453,
+                        431080,
+                        460695,
+                        477094,
+                        468667,
+                        490194,
+                        513234,
+                        554199,
+                        597598,
+                        628770,
+                        648045,
+                        666275,
+                        678972,
+                        681596,
+                        672578,
+                        675752,
+                        671986
+                    ],
+                    "withdrawal": [
+                        0,
+                        0,
+                        0,
+                        0,
+                        25475,
+                        39813,
+                        17512,
+                        19359,
+                        21002,
+                        16542,
+                        11932,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+                    "deposit": [
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0
+                    ]
+                }
+            ],
+            "cashFlows": [
+                {
+                    "type": "social_security",
+                    "memberId": "/member/lisa",
+                    "amount": [
+                        0,
+                        0,
+                        0,
+                        4800,
+                        9600,
+                        9600,
+                        9600,
+                        9614,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600
+                    ],
+                    "incomeAmount": [
+                        0,
+                        0,
+                        0,
+                        4800,
+                        9600,
+                        9600,
+                        9600,
+                        9614,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600,
+                        9600
+                    ]
+                },
+                {
+                    "type": "salary",
+                    "amount": [
+                        80000,
+                        80000,
+                        80000,
+                        80000,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+                    "incomeAmount": [
+                        80000,
+                        80000,
+                        80000,
+                        80000,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0
+                    ]
+                }
+            ],
+            "taxesAndFees": [
+                {
+                    "type": "advisory_fees",
+                    "amount": [
+                        0,
+                        8905,
+                        9550,
+                        10124,
+                        10440,
+                        10370,
+                        10811,
+                        11052,
+                        11501,
+                        11878,
+                        12183,
+                        12807,
+                        12563,
+                        12329,
+                        12263,
+                        11871,
+                        11968,
+                        11860,
+                        11819,
+                        12121,
+                        12798,
+                        13090,
+                        12694,
+                        13143,
+                        13582,
+                        14472,
+                        15366,
+                        15921,
+                        16197,
+                        16440,
+                        16517,
+                        16389,
+                        15979,
+                        15888,
+                        15608
+                    ]
+                },
+                {
+                    "type": "federal_tax",
+                    "amount": [
+                        0,
+                        0,
+                        0,
+                        0,
+                        15284,
+                        25572,
+                        10484,
+                        11910,
+                        12864,
+                        9693,
+                        6577,
+                        6383,
+                        7243,
+                        7950,
+                        8183,
+                        8361,
+                        10694,
+                        11043,
+                        11422,
+                        12126,
+                        13149,
+                        14124,
+                        10566,
+                        14411,
+                        15131,
+                        18764,
+                        20291,
+                        17846,
+                        17856,
+                        20109,
+                        16432,
+                        16960,
+                        14246,
+                        16486,
+                        18032
+                    ]
+                },
+                {
+                    "type": "state_tax",
+                    "amount": [
+                        0,
+                        0,
+                        0,
+                        0,
+                        9790,
+                        13841,
+                        6628,
+                        7063,
+                        7739,
+                        6449,
+                        4955,
+                        4857,
+                        5174,
+                        5444,
+                        5557,
+                        5671,
+                        6815,
+                        6721,
+                        6821,
+                        7102,
+                        7711,
+                        7902,
+                        6478,
+                        8068,
+                        8402,
+                        10085,
+                        10568,
+                        9391,
+                        9583,
+                        10340,
+                        8970,
+                        9085,
+                        7973,
+                        8968,
+                        9465
+                    ]
+                },
+                {
+                    "type": "taxable_ordinary_income",
+                    "amount": [
+                        0,
+                        94220,
+                        98096,
+                        96336,
+                        98703,
+                        143092,
+                        69888,
+                        77613,
+                        77002,
+                        64647,
+                        55907,
+                        55444,
+                        59282,
+                        62303,
+                        62943,
+                        62998,
+                        69168,
+                        74076,
+                        76369,
+                        79184,
+                        80283,
+                        87178,
+                        72943,
+                        87558,
+                        89740,
+                        100820,
+                        108849,
+                        102140,
+                        99277,
+                        110291,
+                        94227,
+                        97791,
+                        87331,
+                        94805,
+                        103002
+                    ]
+                },
+                {
+                    "type": "taxable_capital_gains",
+                    "amount": [
+                        0,
+                        688,
+                        1632,
+                        752,
+                        3278,
+                        3477,
+                        4548,
+                        1176,
+                        8556,
+                        8006,
+                        1801,
+                        1281,
+                        618,
+                        298,
+                        784,
+                        1875,
+                        7143,
+                        1293,
+                        0,
+                        0,
+                        4991,
+                        0,
+                        0,
+                        1280,
+                        2437,
+                        8192,
+                        4992,
+                        -75,
+                        4713,
+                        1273,
+                        3638,
+                        1214,
+                        558,
+                        3031,
+                        -196
+                    ]
+                }
+            ],
+            "rmd": [
+                {
+                    "memberId": "/member/lisa",
+                    "amount": [
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        32771,
+                        32250,
+                        31773,
+                        31747,
+                        30874,
+                        31135,
+                        31041,
+                        30966,
+                        31788,
+                        33592,
+                        34381,
+                        33359,
+                        34441,
+                        35329,
+                        37337,
+                        39360,
+                        40434,
+                        40632,
+                        40309,
+                        39556,
+                        38152,
+                        36078,
+                        34257,
+                        32085
+                    ]
+                }
+            ]
+        },
+        "nominal": {
+            "expenses": [
+                {
+                    "expenseId": "/expense/base",
+                    "amount": [
+                        0,
+                        0,
+                        0,
+                        0,
+                        10488,
+                        10613,
+                        10711,
+                        10696,
+                        10779,
+                        11056,
+                        11314,
+                        11521,
+                        12025,
+                        12699,
+                        13507,
+                        14487,
+                        13714,
+                        14606,
+                        15249,
+                        15878,
+                        16233,
+                        17053,
+                        17709,
+                        18248,
+                        18595,
+                        19057,
+                        18732,
+                        19115,
+                        19662,
+                        20629,
+                        21236,
+                        21548,
+                        21731,
+                        22436,
+                        23756
+                    ]
+                }
+            ],
+            "income": [
+                {
+                    "type": "pre_tax_income",
+                    "amount": [
+                        0,
+                        0,
+                        0,
+                        0,
+                        36786,
+                        52443,
+                        29039,
+                        30988,
+                        32988,
+                        28902,
+                        24361,
+                        24471,
+                        26957,
+                        29709,
+                        32065,
+                        34815,
+                        41314,
+                        44430,
+                        47226,
+                        50972,
+                        55156,
+                        60228,
+                        52401,
+                        65396,
+                        68892,
+                        82252,
+                        88378,
+                        81841,
+                        84665,
+                        96308,
+                        86230,
+                        89162,
+                        79903,
+                        91241,
+                        102455
+                    ]
+                }
+            ],
+            "accounts": [
+                {
+                    "accountId": "/account/savings",
+                    "balance": [
+                        210000,
+                        222953,
+                        246400,
+                        266010,
+                        271163,
+                        277916,
+                        301602,
+                        311888,
+                        331703,
+                        356535,
+                        378403,
+                        432579,
+                        469495,
+                        513376,
+                        571734,
+                        622923,
+                        712934,
+                        784578,
+                        849495,
+                        942355,
+                        1055025,
+                        1173780,
+                        1232388,
+                        1355209,
+                        1473057,
+                        1650758,
+                        1856096,
+                        2026184,
+                        2182458,
+                        2381852,
+                        2538218,
+                        2620259,
+                        2647210,
+                        2773393,
+                        2937016
+                    ],
+                    "withdrawal": [
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+                    "deposit": [
+                        10000,
+                        10196,
+                        10335,
+                        10367,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        24346,
+                        23368,
+                        22832,
+                        23781,
+                        23820,
+                        22898,
+                        23802,
+                        23879,
+                        24564,
+                        25433,
+                        25981,
+                        35041,
+                        26977,
+                        27137,
+                        20564,
+                        22119,
+                        33388,
+                        34333,
+                        27736,
+                        39537,
+                        34807,
+                        39688,
+                        27311,
+                        16856
+                    ]
+                },
+                {
+                    "accountId": "/account/rollover_ira1",
+                    "balance": [
+                        820000,
+                        851156,
+                        921887,
+                        977202,
+                        996132,
+                        888010,
+                        911267,
+                        879596,
+                        873065,
+                        898127,
+                        923147,
+                        928810,
+                        919119,
+                        919975,
+                        939058,
+                        939284,
+                        991401,
+                        1005815,
+                        1004147,
+                        1026862,
+                        1059244,
+                        1084998,
+                        1038882,
+                        1047440,
+                        1042040,
+                        1071411,
+                        1101498,
+                        1089503,
+                        1058816,
+                        1041912,
+                        991811,
+                        911223,
+                        812336,
+                        750074,
+                        697934
+                    ],
+                    "withdrawal": [
+                        0,
+                        0,
+                        0,
+                        0,
+                        131359,
+                        51948,
+                        62837,
+                        61931,
+                        39291,
+                        29380,
+                        28824,
+                        37756,
+                        38781,
+                        40350,
+                        42879,
+                        44728,
+                        49079,
+                        52115,
+                        54278,
+                        58015,
+                        62677,
+                        67391,
+                        67901,
+                        72237,
+                        75510,
+                        81787,
+                        88831,
+                        93120,
+                        96256,
+                        100184,
+                        101205,
+                        99046,
+                        94458,
+                        92602,
+                        91833
+                    ],
+                    "deposit": [
+                        20000,
+                        20392,
+                        20670,
+                        20734,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+                    "taxTargetedDisbursal": [
+                        0,
+                        0,
+                        0,
+                        0,
+                        131359,
+                        51948,
+                        62837,
+                        61931,
+                        39291,
+                        29380,
+                        28824,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0
+                    ]
+                },
+                {
+                    "accountId": "/account/roth1",
+                    "balance": [
+                        100000,
+                        101313,
+                        107272,
+                        111295,
+                        86734,
+                        179568,
+                        228543,
+                        278379,
+                        335840,
+                        382992,
+                        423050,
+                        485752,
+                        500966,
+                        523425,
+                        558679,
+                        585424,
+                        648496,
+                        692014,
+                        728210,
+                        786755,
+                        859587,
+                        935176,
+                        953953,
+                        1028143,
+                        1096962,
+                        1213978,
+                        1348719,
+                        1448052,
+                        1535198,
+                        1655948,
+                        1737171,
+                        1769498,
+                        1760897,
+                        1826666,
+                        1923332
+                    ],
+                    "withdrawal": [
+                        0,
+                        0,
+                        0,
+                        0,
+                        26717,
+                        42254,
+                        18757,
+                        20706,
+                        22639,
+                        18288,
+                        13499,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+                    "deposit": [
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0
+                    ]
+                }
+            ],
+            "cashFlows": [
+                {
+                    "type": "social_security",
+                    "memberId": "/member/lisa",
+                    "amount": [
+                        0,
+                        0,
+                        0,
+                        4976,
+                        10068,
+                        10189,
+                        10282,
+                        10282,
+                        10348,
+                        10613,
+                        10861,
+                        11061,
+                        11544,
+                        12191,
+                        12966,
+                        13908,
+                        15133,
+                        16117,
+                        16827,
+                        17521,
+                        17912,
+                        18817,
+                        19540,
+                        20135,
+                        20519,
+                        21029,
+                        21666,
+                        22109,
+                        22742,
+                        23860,
+                        24562,
+                        24923,
+                        25134,
+                        25950,
+                        27477
+                    ],
+                    "incomeAmount": [
+                        0,
+                        0,
+                        0,
+                        4976,
+                        10068,
+                        10189,
+                        10282,
+                        10282,
+                        10348,
+                        10613,
+                        10861,
+                        11061,
+                        11544,
+                        12191,
+                        12966,
+                        13908,
+                        15133,
+                        16117,
+                        16827,
+                        17521,
+                        17912,
+                        18817,
+                        19540,
+                        20135,
+                        20519,
+                        21029,
+                        21666,
+                        22109,
+                        22742,
+                        23860,
+                        24562,
+                        24923,
+                        25134,
+                        25950,
+                        27477
+                    ]
+                },
+                {
+                    "type": "salary",
+                    "amount": [
+                        80000,
+                        81566,
+                        82678,
+                        82936,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+                    "incomeAmount": [
+                        80000,
+                        81566,
+                        82678,
+                        82936,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0
+                    ]
+                }
+            ],
+            "taxesAndFees": [
+                {
+                    "type": "advisory_fees",
+                    "amount": [
+                        0,
+                        9079,
+                        9870,
+                        10495,
+                        10950,
+                        11005,
+                        11580,
+                        11821,
+                        12397,
+                        13132,
+                        13784,
+                        14755,
+                        15107,
+                        15657,
+                        16563,
+                        17197,
+                        18866,
+                        19911,
+                        20716,
+                        22121,
+                        23879,
+                        25658,
+                        25838,
+                        27566,
+                        29029,
+                        31701,
+                        34680,
+                        36666,
+                        38370,
+                        40859,
+                        42260,
+                        42548,
+                        41835,
+                        42946,
+                        44674
+                    ]
+                },
+                {
+                    "type": "federal_tax",
+                    "amount": [
+                        0,
+                        0,
+                        0,
+                        0,
+                        16030,
+                        27140,
+                        11229,
+                        12738,
+                        13866,
+                        10716,
+                        7441,
+                        7354,
+                        8710,
+                        10097,
+                        11053,
+                        12112,
+                        16857,
+                        18540,
+                        20021,
+                        22131,
+                        24535,
+                        27686,
+                        21506,
+                        30227,
+                        32339,
+                        41102,
+                        45795,
+                        41100,
+                        42300,
+                        49979,
+                        42043,
+                        44030,
+                        37299,
+                        44564,
+                        51609
+                    ]
+                },
+                {
+                    "type": "state_tax",
+                    "amount": [
+                        0,
+                        0,
+                        0,
+                        0,
+                        10268,
+                        14690,
+                        7099,
+                        7554,
+                        8342,
+                        7130,
+                        5606,
+                        5595,
+                        6222,
+                        6914,
+                        7505,
+                        8216,
+                        10743,
+                        11284,
+                        11956,
+                        12963,
+                        14388,
+                        15489,
+                        13186,
+                        16921,
+                        17957,
+                        22092,
+                        23851,
+                        21626,
+                        22702,
+                        25700,
+                        22951,
+                        23584,
+                        20874,
+                        24241,
+                        27089
+                    ]
+                },
+                {
+                    "type": "taxable_ordinary_income",
+                    "amount": [
+                        0,
+                        96065,
+                        101380,
+                        99871,
+                        103518,
+                        151866,
+                        74856,
+                        83013,
+                        83003,
+                        71471,
+                        63252,
+                        63880,
+                        71289,
+                        79120,
+                        85015,
+                        91265,
+                        109034,
+                        124366,
+                        133860,
+                        144518,
+                        149796,
+                        170881,
+                        148472,
+                        183645,
+                        191807,
+                        220848,
+                        245662,
+                        235227,
+                        235184,
+                        274116,
+                        241083,
+                        253876,
+                        228643,
+                        256273,
+                        294809
+                    ]
+                },
+                {
+                    "type": "taxable_capital_gains",
+                    "amount": [
+                        0,
+                        701,
+                        1687,
+                        779,
+                        3438,
+                        3690,
+                        4871,
+                        1258,
+                        9223,
+                        8851,
+                        2038,
+                        1475,
+                        743,
+                        379,
+                        1059,
+                        2717,
+                        11259,
+                        2172,
+                        0,
+                        0,
+                        9312,
+                        0,
+                        0,
+                        2684,
+                        5208,
+                        17945,
+                        11266,
+                        -172,
+                        11164,
+                        3165,
+                        9307,
+                        3153,
+                        1461,
+                        8192,
+                        -561
+                    ]
+                }
+            ],
+            "rmd": [
+                {
+                    "memberId": "/member/lisa",
+                    "amount": [
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        37756,
+                        38781,
+                        40350,
+                        42879,
+                        44728,
+                        49079,
+                        52115,
+                        54278,
+                        58015,
+                        62677,
+                        67391,
+                        67901,
+                        72237,
+                        75510,
+                        81787,
+                        88831,
+                        93120,
+                        96256,
+                        100184,
+                        101205,
+                        99046,
+                        94458,
+                        92602,
+                        91833
+                    ]
+                }
+            ]
+        }
+    },
+    "task": {
+        "status": "completed",
+        "input": {
+            "Households": {
+                "householdName": "Brady",
+                "members": [
+                    {
+                        "_id": 0,
+                        "memberId": "/member/lisa",
+                        "firstName": "lisa",
+                        "lastName": "brady",
+                        "dob": "07/04/1960",
+                        "gender": "F",
+                        "pia": 1000,
+                        "fra": 804,
+                        "lifeSpan": 95,
+                        "retirementAge": 64
+                    }
+                ],
+                "socialSecuritiesInput": [
+                    {
+                        "_id": 0,
+                        "beneficiaryName": 0,
+                        "fra": 804,
+                        "filingStatus": "NOT_FILED",
+                        "benefitType": "N/A",
+                        "monthlyBenefit": 0,
+                        "filedAge": 0,
+                        "pia": 1000,
+                        "wepGpoChk": false,
+                        "maritalStatus": "Never_Married",
+                        "survivorBenefit": 0,
+                        "spousePIA": 0,
+                        "spouseGender": "",
+                        "spouseDOB": ""
+                    }
+                ],
+                "pensionNames": [
+                ],
+                "pensionPayout": [
+                ],
+                "pensions": [
+                ],
+                "socialSecurities": [
+                    {
+                        "_id": 1,
+                        "beneficiaryName": "0",
+                        "filingStatus": "Filed and Claiming",
+                        "benefitType": "Own",
+                        "monthlyBenefit": 800.0,
+                        "benefitStartAge": "768",
+                        "benefitEndAge": "0"
+                    }
+                ],
+                "socialSecurities1": [
+                ],
+                "socialSecurities2": [
+                ],
+                "strategyNames": [
+                    {
+                        "_id": 1,
+                        "strategyName": "Take ASAP",
+                        "cumulativeBenefit": 302400,
+                        "cumulativeBenefitYear": [
+                            0,
+                            0,
+                            0,
+                            0,
+                            7200,
+                            16800,
+                            26400,
+                            36000,
+                            45600,
+                            55200,
+                            64800,
+                            74400,
+                            84000,
+                            93600,
+                            103200,
+                            112800,
+                            122400,
+                            132000,
+                            141600,
+                            151200,
+                            160800,
+                            170400,
+                            180000,
+                            189600,
+                            199200,
+                            208800,
+                            218400,
+                            228000,
+                            237600,
+                            247200,
+                            256800,
+                            266400,
+                            276000,
+                            285600,
+                            295200,
+                            302400
+                        ]
+                    }
+                ]
+            },
+            "Inputs": {
+                "preRetirement": [
+                    {
+                        "_id": 0,
+                        "memberName": 0,
+                        "memberSalary": 100000,
+                        "memberTaxDeferred": 10000,
+                        "memberEmployerContribution": 10000,
+                        "memberTaxable": 10000,
+                        "memberTaxFree": 0
+                    }
+                ],
+                "expenses": [
+                    {
+                        "_id": 0,
+                        "name": "Desired Income",
+                        "expenseAmt": 20000,
+                        "frequency": 1,
+                        "expenseStartDate": "Plan Start",
+                        "length": "0",
+                        "inflationAdjustment": -3
+                    }
+                ],
+                "income": [
+                    {
+                        "_id": 0,
+                        "effTaxRate": 2020,
+                        "stateEffTaxRate": 10,
+                        "planStartDate": 2021,
+                        "scenarioSetName": "SS-NM-20200415",
+                        "riskMappedAllocation": "Conservative (20/80)",
+                        "maxAnnuitization": 40,
+                        "effectiveTaxRateForLegacy": 0,
+                        "lifeTableVersion": 2016,
+                        "advisoryFeeMethod": 0,
+                        "hasSecureRMDAct": 1,
+                        "planningHorizon": 0,
+                        "sdeMethod": 1,
+                        "mmbr1RetirementAge": 64,
+                        "mmbr2RetirementAge": 0
+                    }
+                ],
+                "accounts": [
+                    {
+                        "_id": 0,
+                        "taxType": "Taxable",
+                        "rmd": "-1",
+                        "custodyType": 0,
+                        "accountId": "/account/savings",
+                        "name": "Cash",
+                        "totalAssets": 200000,
+                        "currentAllocation": "Conservative (20/80)",
+                        "costBasis": 10,
+                        "feeType": "Simple"
+                    },
+                    {
+                        "_id": 1,
+                        "taxType": "0 Tax Deferred",
+                        "rmd": "cumulative",
+                        "custodyType": 0,
+                        "accountId": "/account/rollover_ira1",
+                        "name": "Rollover IRA1",
+                        "totalAssets": 800000,
+                        "currentAllocation": "Conservative (20/80)",
+                        "feeType": "Simple"
+                    },
+                    {
+                        "_id": 2,
+                        "taxType": "0 Tax Free",
+                        "rmd": "-1",
+                        "custodyType": 0,
+                        "accountId": "/account/roth1",
+                        "name": "lisa_Roth",
+                        "totalAssets": 100000,
+                        "currentAllocation": "Conservative (20/80)",
+                        "feeType": "Simple"
+                    }
+                ],
+                "fiaExisting": [
+                ],
+                "existingVannuities": [
+                ],
+                "annuities": [
+                ],
+                "deferredAnnuities": [
+                ],
+                "fiaNewPurchase": [
+                ],
+                "vannuitiesGmib": [
+                ],
+                "invStrategyNames": [
+                ],
+                "dStrategies1": [
+                    {
+                        "_id": 1,
+                        "strategyName": "Tax 20%",
+                        "targetedTaxRate": 20,
+                        "disbursalStrategy": "0"
+                    },
+                    {
+                        "_id": 2,
+                        "strategyName": "Tax 30%",
+                        "targetedTaxRate": 30,
+                        "disbursalStrategy": "1"
+                    }
+                ],
+                "dynStrategyTypes": [
+                    {
+                        "_id": 0,
+                        "strategytype": "Tax Targeted Disbursals"
+                    }
+                ]
+            },
+            "TaxPlans": {
+            },
+            "ScenarioSets": {
+                "_id": "SS-NM-20200415",
+                "name": "NM 04/15/2020",
+                "scenario_set_type": "pre_gen",
+                "type": "scenario_set",
+                "num_path_years": 100,
+                "ac_return_type": "nominal",
+                "model_allocations": [
+                    {
+                        "_id": 0,
+                        "name": "Conservative (0/100)",
+                        "advisoryFees": 0.715,
+                        "LC": 0,
+                        "MC": 0,
+                        "SC": 0,
+                        "ID": 0,
+                        "EM": 0,
+                        "RE": 0,
+                        "COM": 0,
+                        "FI": 98,
+                        "CA": 2
+                    },
+                    {
+                        "_id": 1,
+                        "name": "Conservative (10/90)",
+                        "advisoryFees": 0.744,
+                        "LC": 10,
+                        "MC": 0,
+                        "SC": 0,
+                        "ID": 0,
+                        "EM": 0,
+                        "RE": 0,
+                        "COM": 0,
+                        "FI": 88,
+                        "CA": 2
+                    },
+                    {
+                        "_id": 2,
+                        "name": "Conservative (20/80)",
+                        "advisoryFees": 0.7868,
+                        "LC": 9,
+                        "MC": 3,
+                        "SC": 0,
+                        "ID": 5,
+                        "EM": 0,
+                        "RE": 3,
+                        "COM": 0,
+                        "FI": 78,
+                        "CA": 2
+                    },
+                    {
+                        "_id": 3,
+                        "name": "Moderately Conservative (30/70)",
+                        "advisoryFees": 0.8359,
+                        "LC": 11,
+                        "MC": 3,
+                        "SC": 0,
+                        "ID": 7,
+                        "EM": 3,
+                        "RE": 3,
+                        "COM": 3,
+                        "FI": 68,
+                        "CA": 2
+                    },
+                    {
+                        "_id": 4,
+                        "name": "Moderately Conservative (40/60)",
+                        "advisoryFees": 0.8794,
+                        "LC": 13,
+                        "MC": 5,
+                        "SC": 3,
+                        "ID": 8,
+                        "EM": 4,
+                        "RE": 4,
+                        "COM": 3,
+                        "FI": 58,
+                        "CA": 2
+                    },
+                    {
+                        "_id": 5,
+                        "name": "Balanced (50/50)",
+                        "advisoryFees": 0.9172,
+                        "LC": 18,
+                        "MC": 5,
+                        "SC": 3,
+                        "ID": 11,
+                        "EM": 5,
+                        "RE": 4,
+                        "COM": 4,
+                        "FI": 48,
+                        "CA": 2
+                    },
+                    {
+                        "_id": 6,
+                        "name": "Balanced (60/40)",
+                        "advisoryFees": 0.9552,
+                        "LC": 23,
+                        "MC": 6,
+                        "SC": 3,
+                        "ID": 13,
+                        "EM": 6,
+                        "RE": 4,
+                        "COM": 5,
+                        "FI": 38,
+                        "CA": 2
+                    },
+                    {
+                        "_id": 7,
+                        "name": "Aggressive (70/30)",
+                        "advisoryFees": 0.988,
+                        "LC": 29,
+                        "MC": 7,
+                        "SC": 3,
+                        "ID": 16,
+                        "EM": 6,
+                        "RE": 4,
+                        "COM": 5,
+                        "FI": 28,
+                        "CA": 2
+                    },
+                    {
+                        "_id": 8,
+                        "name": "Aggressive (80/20)",
+                        "advisoryFees": 1.0271,
+                        "LC": 32,
+                        "MC": 8,
+                        "SC": 3,
+                        "ID": 20,
+                        "EM": 7,
+                        "RE": 5,
+                        "COM": 5,
+                        "FI": 18,
+                        "CA": 2
+                    },
+                    {
+                        "_id": 9,
+                        "name": "Very Aggressive (90/10)",
+                        "advisoryFees": 1.0653,
+                        "LC": 36,
+                        "MC": 9,
+                        "SC": 4,
+                        "ID": 23,
+                        "EM": 8,
+                        "RE": 5,
+                        "COM": 5,
+                        "FI": 8,
+                        "CA": 2
+                    },
+                    {
+                        "_id": 10,
+                        "name": "Very Aggressive (98/2)",
+                        "advisoryFees": 1.0986,
+                        "LC": 38,
+                        "MC": 11,
+                        "SC": 5,
+                        "ID": 25,
+                        "EM": 10,
+                        "RE": 5,
+                        "COM": 4,
+                        "FI": 0,
+                        "CA": 2
+                    }
+                ],
+                "asset_classes": [
+                    {
+                        "_id": 0,
+                        "name": "Inflation",
+                        "abbr": "Infln",
+                        "mean": 2.1,
+                        "stddev": 2.7
+                    },
+                    {
+                        "_id": 1,
+                        "name": "US Equity - Large Cap",
+                        "abbr": "LC",
+                        "mean": 6.8,
+                        "stddev": 13.6,
+                        "incomereturn": 2.1,
+                        "capgain": 50,
+                        "incomereturntaxfree": 0
+                    },
+                    {
+                        "_id": 2,
+                        "name": "US Equity - Mid Cap",
+                        "abbr": "MC",
+                        "mean": 7.9,
+                        "stddev": 15.3,
+                        "incomereturn": 1.8,
+                        "capgain": 50,
+                        "incomereturntaxfree": 0
+                    },
+                    {
+                        "_id": 3,
+                        "name": "US Equity - Small Cap",
+                        "abbr": "SC",
+                        "mean": 7.8,
+                        "stddev": 17.6,
+                        "incomereturn": 1.5,
+                        "capgain": 50,
+                        "incomereturntaxfree": 0
+                    },
+                    {
+                        "_id": 4,
+                        "name": "Int'l Developed Mkts",
+                        "abbr": "ID",
+                        "mean": 6.4,
+                        "stddev": 14.9,
+                        "incomereturn": 3.3,
+                        "capgain": 50,
+                        "incomereturntaxfree": 0
+                    },
+                    {
+                        "_id": 5,
+                        "name": "Int'l Emerging Mkts",
+                        "abbr": "EM",
+                        "mean": 7.7,
+                        "stddev": 19.3,
+                        "incomereturn": 2.8,
+                        "capgain": 50,
+                        "incomereturntaxfree": 0
+                    },
+                    {
+                        "_id": 6,
+                        "name": "Real Estate Securities",
+                        "abbr": "RE",
+                        "mean": 6.8,
+                        "stddev": 17.9,
+                        "incomereturn": 4.5,
+                        "capgain": 20,
+                        "incomereturntaxfree": 0
+                    },
+                    {
+                        "_id": 7,
+                        "name": "Commodities",
+                        "abbr": "COM",
+                        "mean": 3.6,
+                        "stddev": 16.3,
+                        "incomereturn": 0,
+                        "capgain": 50,
+                        "incomereturntaxfree": 0
+                    },
+                    {
+                        "_id": 8,
+                        "name": "Fixed Income",
+                        "abbr": "FI",
+                        "mean": 4.9,
+                        "stddev": 3.9,
+                        "incomereturn": 4.9,
+                        "capgain": 0,
+                        "incomereturntaxfree": 0
+                    },
+                    {
+                        "_id": 9,
+                        "name": "Cash",
+                        "abbr": "CA",
+                        "mean": 3.3,
+                        "stddev": 3,
+                        "incomereturn": 3.3,
+                        "capgain": 0,
+                        "incomereturntaxfree": 0
+                    }
+                ],
+                "correlations": [
+                    {
+                        "_id": 0,
+                        "name": "Infln",
+                        "Infln": 1.0
+                    },
+                    {
+                        "_id": 1,
+                        "name": "LC",
+                        "Infln": 0.12952,
+                        "LC": 1.0
+                    },
+                    {
+                        "_id": 2,
+                        "name": "MC",
+                        "Infln": 0.115767,
+                        "LC": 0.913212,
+                        "MC": 1.0
+                    },
+                    {
+                        "_id": 3,
+                        "name": "SC",
+                        "Infln": 0.101561,
+                        "LC": 0.902773,
+                        "MC": 0.937478,
+                        "SC": 1.0
+                    },
+                    {
+                        "_id": 4,
+                        "name": "ID",
+                        "Infln": 0.100338,
+                        "LC": 0.78345,
+                        "MC": 0.715556,
+                        "SC": 0.706358,
+                        "ID": 1.0
+                    },
+                    {
+                        "_id": 5,
+                        "name": "EM",
+                        "Infln": 0.089626,
+                        "LC": 0.803722,
+                        "MC": 0.733858,
+                        "SC": 0.725291,
+                        "ID": 0.729625,
+                        "EM": 1.0
+                    },
+                    {
+                        "_id": 6,
+                        "name": "RE",
+                        "Infln": 0.069075,
+                        "LC": 0.622836,
+                        "MC": 0.568844,
+                        "SC": 0.564642,
+                        "ID": 0.415957,
+                        "EM": 0.424732,
+                        "RE": 1.0
+                    },
+                    {
+                        "_id": 7,
+                        "name": "COM",
+                        "Infln": 0.589063,
+                        "LC": 0.362017,
+                        "MC": 0.328562,
+                        "SC": 0.31954,
+                        "ID": 0.281432,
+                        "EM": 0.284955,
+                        "RE": 0.219609,
+                        "COM": 1.0
+                    },
+                    {
+                        "_id": 8,
+                        "name": "FI",
+                        "Infln": 0.406062,
+                        "LC": 0.190103,
+                        "MC": 0.170148,
+                        "SC": 0.149768,
+                        "ID": -0.036677,
+                        "EM": -0.064906,
+                        "RE": 0.238964,
+                        "COM": 0.271144,
+                        "FI": 1.0
+                    },
+                    {
+                        "_id": 9,
+                        "name": "CA",
+                        "Infln": 0.490499,
+                        "LC": 0.232909,
+                        "MC": 0.207607,
+                        "SC": 0.181794,
+                        "ID": 0.259045,
+                        "EM": 0.251722,
+                        "RE": 0.064798,
+                        "COM": 0.330663,
+                        "FI": 0.587765,
+                        "CA": 1.0
+                    }
+                ]
+            },
+            "Advisor": {
+            },
+            "once": {
+                "name": "Current",
+                "postTaxIncome": 10000,
+                "safeIncome": false,
+                "socialSecurity": {
+                    "all": true,
+                    "selected": {
+                        "Take ASAP": true
+                    }
+                },
+                "invStrategies": {
+                    "all": true,
+                    "selected": {
+                        "Conservative (20/80)": true
+                    }
+                },
+                "withdrawalOrder": {
+                    "all": false,
+                    "selected": {
+                        "Tax Free, Tax Deferred, Taxable": true
+                    }
+                },
+                "dynStrategies": {
+                    "all": true,
+                    "selected": {
+                        "Tax 30%": true,
+                        "Tax 20%": true
+                    }
+                },
+                "annuities": {
+                    "all": false,
+                    "selected": {
+                    },
+                    "values": [
+                    ]
+                }
+            }
+        },
+        "output": {
+            "TaxPlans": {
+                "type": "simple_plan_set",
+                "plans": [
+                    {
+                        "_id": 1,
+                        "description": "Current",
+                        "successRate": 0.98,
+                        "worstDuration": 35,
+                        "horizon": 35,
+                        "shortfallYears": 0,
+                        "avgShortfall": 0.0,
+                        "avgTerminalValue": 1941989,
+                        "minTerminalValue": 1941989,
+                        "cumShortfallDollar": 0,
+                        "safeIncome": false,
+                        "inflation_index": [
+                            1.0,
+                            1.01958,
+                            1.03348,
+                            1.0367,
+                            1.04879,
+                            1.06132,
+                            1.07109,
+                            1.06958,
+                            1.07794,
+                            1.10556,
+                            1.13138,
+                            1.15214,
+                            1.20253,
+                            1.26993,
+                            1.35067,
+                            1.4487,
+                            1.57635,
+                            1.6789,
+                            1.75281,
+                            1.82508,
+                            1.86585,
+                            1.96015,
+                            2.03546,
+                            2.09742,
+                            2.13735,
+                            2.19051,
+                            2.2569,
+                            2.30299,
+                            2.36897,
+                            2.48538,
+                            2.55853,
+                            2.59611,
+                            2.61813,
+                            2.70316,
+                            2.86216,
+                            3.01887,
+                            3.14977,
+                            3.22167,
+                            3.31246,
+                            3.46798,
+                            3.55468,
+                            3.60715,
+                            3.62342,
+                            3.63447,
+                            3.66987,
+                            3.70998,
+                            3.74036,
+                            3.75731,
+                            3.77929,
+                            3.79074,
+                            3.88755,
+                            4.13325,
+                            4.442,
+                            4.90393,
+                            5.51084,
+                            6.07498,
+                            6.90713,
+                            7.72314,
+                            8.72421,
+                            9.58041,
+                            10.2153,
+                            10.69307,
+                            11.05225,
+                            11.56297,
+                            12.18703,
+                            12.66586,
+                            13.01911,
+                            13.57242,
+                            13.99846,
+                            14.46013,
+                            15.10201,
+                            15.5149,
+                            15.99974,
+                            16.1839,
+                            16.41371,
+                            16.73082,
+                            16.89194,
+                            16.93974,
+                            17.04562,
+                            17.33761,
+                            17.38945,
+                            17.60386,
+                            18.07054,
+                            18.29263,
+                            18.36086,
+                            18.4769,
+                            18.43403,
+                            18.6781,
+                            19.16616,
+                            19.71814,
+                            20.57233,
+                            21.44151,
+                            22.44626,
+                            23.06892,
+                            23.71785,
+                            24.58308,
+                            25.73504,
+                            26.38614,
+                            27.35477,
+                            28.44459
+                        ],
+                        "Households": {
+                            "householdName": "Brady",
+                            "members": [
+                                {
+                                    "_id": 0,
+                                    "memberId": "/member/lisa",
+                                    "firstName": "lisa",
+                                    "lastName": "brady",
+                                    "dob": "07/04/1960",
+                                    "gender": "F",
+                                    "pia": 1000,
+                                    "fra": 804,
+                                    "lifeSpan": 95,
+                                    "retirementAge": 64
+                                }
+                            ],
+                            "socialSecuritiesInput": [
+                                {
+                                    "_id": 0,
+                                    "beneficiaryName": 0,
+                                    "fra": 804,
+                                    "filingStatus": "NOT_FILED",
+                                    "benefitType": "N/A",
+                                    "monthlyBenefit": 0,
+                                    "filedAge": 0,
+                                    "pia": 1000,
+                                    "wepGpoChk": false,
+                                    "maritalStatus": "Never_Married",
+                                    "survivorBenefit": 0,
+                                    "spousePIA": 0,
+                                    "spouseGender": "",
+                                    "spouseDOB": ""
+                                }
+                            ],
+                            "pensionNames": [
+                            ],
+                            "pensionPayout": [
+                            ],
+                            "pensions": [
+                            ],
+                            "socialSecurities": [
+                                {
+                                    "_id": 1,
+                                    "beneficiaryName": "0",
+                                    "filingStatus": "Filed and Claiming",
+                                    "benefitType": "Own",
+                                    "monthlyBenefit": 800.0,
+                                    "benefitStartAge": "768",
+                                    "benefitEndAge": "0"
+                                }
+                            ],
+                            "socialSecurities1": [
+                            ],
+                            "socialSecurities2": [
+                            ],
+                            "strategyNames": [
+                                {
+                                    "_id": 1,
+                                    "strategyName": "Take ASAP",
+                                    "cumulativeBenefit": 302400,
+                                    "cumulativeBenefitYear": [
+                                        0,
+                                        0,
+                                        0,
+                                        0,
+                                        7200,
+                                        16800,
+                                        26400,
+                                        36000,
+                                        45600,
+                                        55200,
+                                        64800,
+                                        74400,
+                                        84000,
+                                        93600,
+                                        103200,
+                                        112800,
+                                        122400,
+                                        132000,
+                                        141600,
+                                        151200,
+                                        160800,
+                                        170400,
+                                        180000,
+                                        189600,
+                                        199200,
+                                        208800,
+                                        218400,
+                                        228000,
+                                        237600,
+                                        247200,
+                                        256800,
+                                        266400,
+                                        276000,
+                                        285600,
+                                        295200,
+                                        302400
+                                    ]
+                                }
+                            ]
+                        },
+                        "Inputs": {
+                            "preRetirement": [
+                                {
+                                    "_id": 0,
+                                    "memberName": 0,
+                                    "memberSalary": 100000,
+                                    "memberTaxDeferred": 10000,
+                                    "memberEmployerContribution": 10000,
+                                    "memberTaxable": 10000,
+                                    "memberTaxFree": 0
+                                }
+                            ],
+                            "expenses": [
+                                {
+                                    "_id": 0,
+                                    "name": "Desired Income",
+                                    "expenseAmt": 20000,
+                                    "frequency": 1,
+                                    "expenseStartDate": "Plan Start",
+                                    "length": "0",
+                                    "inflationAdjustment": -3
+                                }
+                            ],
+                            "income": [
+                                {
+                                    "_id": 0,
+                                    "effTaxRate": 2020,
+                                    "stateEffTaxRate": 10,
+                                    "planStartDate": 2021,
+                                    "scenarioSetName": "SS-NM-20200415",
+                                    "riskMappedAllocation": "Conservative (20/80)",
+                                    "maxAnnuitization": 40,
+                                    "effectiveTaxRateForLegacy": 0,
+                                    "lifeTableVersion": 2016,
+                                    "advisoryFeeMethod": 0,
+                                    "hasSecureRMDAct": 1,
+                                    "planningHorizon": 0,
+                                    "sdeMethod": 1,
+                                    "mmbr1RetirementAge": 64,
+                                    "mmbr2RetirementAge": 0
+                                }
+                            ],
+                            "accounts": [
+                                {
+                                    "_id": 0,
+                                    "taxType": "Taxable",
+                                    "rmd": "-1",
+                                    "custodyType": 0,
+                                    "accountId": "/account/savings",
+                                    "name": "Cash",
+                                    "totalAssets": 200000,
+                                    "currentAllocation": "Conservative (20/80)",
+                                    "costBasis": 10,
+                                    "feeType": "Simple"
+                                },
+                                {
+                                    "_id": 1,
+                                    "taxType": "0 Tax Deferred",
+                                    "rmd": "cumulative",
+                                    "custodyType": 0,
+                                    "accountId": "/account/rollover_ira1",
+                                    "name": "Rollover IRA1",
+                                    "totalAssets": 800000,
+                                    "currentAllocation": "Conservative (20/80)",
+                                    "feeType": "Simple"
+                                },
+                                {
+                                    "_id": 2,
+                                    "taxType": "0 Tax Free",
+                                    "rmd": "-1",
+                                    "custodyType": 0,
+                                    "accountId": "/account/roth1",
+                                    "name": "lisa_Roth",
+                                    "totalAssets": 100000,
+                                    "currentAllocation": "Conservative (20/80)",
+                                    "feeType": "Simple"
+                                }
+                            ],
+                            "fiaExisting": [
+                            ],
+                            "existingVannuities": [
+                            ],
+                            "annuities": [
+                            ],
+                            "deferredAnnuities": [
+                            ],
+                            "fiaNewPurchase": [
+                            ],
+                            "vannuitiesGmib": [
+                            ],
+                            "invStrategyNames": [
+                            ],
+                            "dStrategies1": [
+                                {
+                                    "_id": 1,
+                                    "strategyName": "Tax 20%",
+                                    "targetedTaxRate": 20,
+                                    "disbursalStrategy": "0"
+                                },
+                                {
+                                    "_id": 2,
+                                    "strategyName": "Tax 30%",
+                                    "targetedTaxRate": 30,
+                                    "disbursalStrategy": "1"
+                                }
+                            ],
+                            "dynStrategyTypes": [
+                                {
+                                    "_id": 0,
+                                    "strategytype": "Tax Targeted Disbursals"
+                                }
+                            ]
+                        },
+                        "ScenarioSets": {
+                            "_id": "SS-NM-20200415",
+                            "name": "NM 04/15/2020",
+                            "scenario_set_type": "pre_gen",
+                            "type": "scenario_set",
+                            "num_path_years": 100,
+                            "ac_return_type": "nominal",
+                            "model_allocations": [
+                                {
+                                    "_id": 0,
+                                    "name": "Conservative (0/100)",
+                                    "advisoryFees": 0.715,
+                                    "LC": 0,
+                                    "MC": 0,
+                                    "SC": 0,
+                                    "ID": 0,
+                                    "EM": 0,
+                                    "RE": 0,
+                                    "COM": 0,
+                                    "FI": 98,
+                                    "CA": 2
+                                },
+                                {
+                                    "_id": 1,
+                                    "name": "Conservative (10/90)",
+                                    "advisoryFees": 0.744,
+                                    "LC": 10,
+                                    "MC": 0,
+                                    "SC": 0,
+                                    "ID": 0,
+                                    "EM": 0,
+                                    "RE": 0,
+                                    "COM": 0,
+                                    "FI": 88,
+                                    "CA": 2
+                                },
+                                {
+                                    "_id": 2,
+                                    "name": "Conservative (20/80)",
+                                    "advisoryFees": 0.7868,
+                                    "LC": 9,
+                                    "MC": 3,
+                                    "SC": 0,
+                                    "ID": 5,
+                                    "EM": 0,
+                                    "RE": 3,
+                                    "COM": 0,
+                                    "FI": 78,
+                                    "CA": 2
+                                },
+                                {
+                                    "_id": 3,
+                                    "name": "Moderately Conservative (30/70)",
+                                    "advisoryFees": 0.8359,
+                                    "LC": 11,
+                                    "MC": 3,
+                                    "SC": 0,
+                                    "ID": 7,
+                                    "EM": 3,
+                                    "RE": 3,
+                                    "COM": 3,
+                                    "FI": 68,
+                                    "CA": 2
+                                },
+                                {
+                                    "_id": 4,
+                                    "name": "Moderately Conservative (40/60)",
+                                    "advisoryFees": 0.8794,
+                                    "LC": 13,
+                                    "MC": 5,
+                                    "SC": 3,
+                                    "ID": 8,
+                                    "EM": 4,
+                                    "RE": 4,
+                                    "COM": 3,
+                                    "FI": 58,
+                                    "CA": 2
+                                },
+                                {
+                                    "_id": 5,
+                                    "name": "Balanced (50/50)",
+                                    "advisoryFees": 0.9172,
+                                    "LC": 18,
+                                    "MC": 5,
+                                    "SC": 3,
+                                    "ID": 11,
+                                    "EM": 5,
+                                    "RE": 4,
+                                    "COM": 4,
+                                    "FI": 48,
+                                    "CA": 2
+                                },
+                                {
+                                    "_id": 6,
+                                    "name": "Balanced (60/40)",
+                                    "advisoryFees": 0.9552,
+                                    "LC": 23,
+                                    "MC": 6,
+                                    "SC": 3,
+                                    "ID": 13,
+                                    "EM": 6,
+                                    "RE": 4,
+                                    "COM": 5,
+                                    "FI": 38,
+                                    "CA": 2
+                                },
+                                {
+                                    "_id": 7,
+                                    "name": "Aggressive (70/30)",
+                                    "advisoryFees": 0.988,
+                                    "LC": 29,
+                                    "MC": 7,
+                                    "SC": 3,
+                                    "ID": 16,
+                                    "EM": 6,
+                                    "RE": 4,
+                                    "COM": 5,
+                                    "FI": 28,
+                                    "CA": 2
+                                },
+                                {
+                                    "_id": 8,
+                                    "name": "Aggressive (80/20)",
+                                    "advisoryFees": 1.0271,
+                                    "LC": 32,
+                                    "MC": 8,
+                                    "SC": 3,
+                                    "ID": 20,
+                                    "EM": 7,
+                                    "RE": 5,
+                                    "COM": 5,
+                                    "FI": 18,
+                                    "CA": 2
+                                },
+                                {
+                                    "_id": 9,
+                                    "name": "Very Aggressive (90/10)",
+                                    "advisoryFees": 1.0653,
+                                    "LC": 36,
+                                    "MC": 9,
+                                    "SC": 4,
+                                    "ID": 23,
+                                    "EM": 8,
+                                    "RE": 5,
+                                    "COM": 5,
+                                    "FI": 8,
+                                    "CA": 2
+                                },
+                                {
+                                    "_id": 10,
+                                    "name": "Very Aggressive (98/2)",
+                                    "advisoryFees": 1.0986,
+                                    "LC": 38,
+                                    "MC": 11,
+                                    "SC": 5,
+                                    "ID": 25,
+                                    "EM": 10,
+                                    "RE": 5,
+                                    "COM": 4,
+                                    "FI": 0,
+                                    "CA": 2
+                                }
+                            ],
+                            "asset_classes": [
+                                {
+                                    "_id": 0,
+                                    "name": "Inflation",
+                                    "abbr": "Infln",
+                                    "mean": 2.1,
+                                    "stddev": 2.7
+                                },
+                                {
+                                    "_id": 1,
+                                    "name": "US Equity - Large Cap",
+                                    "abbr": "LC",
+                                    "mean": 6.8,
+                                    "stddev": 13.6,
+                                    "incomereturn": 2.1,
+                                    "capgain": 50,
+                                    "incomereturntaxfree": 0
+                                },
+                                {
+                                    "_id": 2,
+                                    "name": "US Equity - Mid Cap",
+                                    "abbr": "MC",
+                                    "mean": 7.9,
+                                    "stddev": 15.3,
+                                    "incomereturn": 1.8,
+                                    "capgain": 50,
+                                    "incomereturntaxfree": 0
+                                },
+                                {
+                                    "_id": 3,
+                                    "name": "US Equity - Small Cap",
+                                    "abbr": "SC",
+                                    "mean": 7.8,
+                                    "stddev": 17.6,
+                                    "incomereturn": 1.5,
+                                    "capgain": 50,
+                                    "incomereturntaxfree": 0
+                                },
+                                {
+                                    "_id": 4,
+                                    "name": "Int'l Developed Mkts",
+                                    "abbr": "ID",
+                                    "mean": 6.4,
+                                    "stddev": 14.9,
+                                    "incomereturn": 3.3,
+                                    "capgain": 50,
+                                    "incomereturntaxfree": 0
+                                },
+                                {
+                                    "_id": 5,
+                                    "name": "Int'l Emerging Mkts",
+                                    "abbr": "EM",
+                                    "mean": 7.7,
+                                    "stddev": 19.3,
+                                    "incomereturn": 2.8,
+                                    "capgain": 50,
+                                    "incomereturntaxfree": 0
+                                },
+                                {
+                                    "_id": 6,
+                                    "name": "Real Estate Securities",
+                                    "abbr": "RE",
+                                    "mean": 6.8,
+                                    "stddev": 17.9,
+                                    "incomereturn": 4.5,
+                                    "capgain": 20,
+                                    "incomereturntaxfree": 0
+                                },
+                                {
+                                    "_id": 7,
+                                    "name": "Commodities",
+                                    "abbr": "COM",
+                                    "mean": 3.6,
+                                    "stddev": 16.3,
+                                    "incomereturn": 0,
+                                    "capgain": 50,
+                                    "incomereturntaxfree": 0
+                                },
+                                {
+                                    "_id": 8,
+                                    "name": "Fixed Income",
+                                    "abbr": "FI",
+                                    "mean": 4.9,
+                                    "stddev": 3.9,
+                                    "incomereturn": 4.9,
+                                    "capgain": 0,
+                                    "incomereturntaxfree": 0
+                                },
+                                {
+                                    "_id": 9,
+                                    "name": "Cash",
+                                    "abbr": "CA",
+                                    "mean": 3.3,
+                                    "stddev": 3,
+                                    "incomereturn": 3.3,
+                                    "capgain": 0,
+                                    "incomereturntaxfree": 0
+                                }
+                            ],
+                            "correlations": [
+                                {
+                                    "_id": 0,
+                                    "name": "Infln",
+                                    "Infln": 1.0
+                                },
+                                {
+                                    "_id": 1,
+                                    "name": "LC",
+                                    "Infln": 0.12952,
+                                    "LC": 1.0
+                                },
+                                {
+                                    "_id": 2,
+                                    "name": "MC",
+                                    "Infln": 0.115767,
+                                    "LC": 0.913212,
+                                    "MC": 1.0
+                                },
+                                {
+                                    "_id": 3,
+                                    "name": "SC",
+                                    "Infln": 0.101561,
+                                    "LC": 0.902773,
+                                    "MC": 0.937478,
+                                    "SC": 1.0
+                                },
+                                {
+                                    "_id": 4,
+                                    "name": "ID",
+                                    "Infln": 0.100338,
+                                    "LC": 0.78345,
+                                    "MC": 0.715556,
+                                    "SC": 0.706358,
+                                    "ID": 1.0
+                                },
+                                {
+                                    "_id": 5,
+                                    "name": "EM",
+                                    "Infln": 0.089626,
+                                    "LC": 0.803722,
+                                    "MC": 0.733858,
+                                    "SC": 0.725291,
+                                    "ID": 0.729625,
+                                    "EM": 1.0
+                                },
+                                {
+                                    "_id": 6,
+                                    "name": "RE",
+                                    "Infln": 0.069075,
+                                    "LC": 0.622836,
+                                    "MC": 0.568844,
+                                    "SC": 0.564642,
+                                    "ID": 0.415957,
+                                    "EM": 0.424732,
+                                    "RE": 1.0
+                                },
+                                {
+                                    "_id": 7,
+                                    "name": "COM",
+                                    "Infln": 0.589063,
+                                    "LC": 0.362017,
+                                    "MC": 0.328562,
+                                    "SC": 0.31954,
+                                    "ID": 0.281432,
+                                    "EM": 0.284955,
+                                    "RE": 0.219609,
+                                    "COM": 1.0
+                                },
+                                {
+                                    "_id": 8,
+                                    "name": "FI",
+                                    "Infln": 0.406062,
+                                    "LC": 0.190103,
+                                    "MC": 0.170148,
+                                    "SC": 0.149768,
+                                    "ID": -0.036677,
+                                    "EM": -0.064906,
+                                    "RE": 0.238964,
+                                    "COM": 0.271144,
+                                    "FI": 1.0
+                                },
+                                {
+                                    "_id": 9,
+                                    "name": "CA",
+                                    "Infln": 0.490499,
+                                    "LC": 0.232909,
+                                    "MC": 0.207607,
+                                    "SC": 0.181794,
+                                    "ID": 0.259045,
+                                    "EM": 0.251722,
+                                    "RE": 0.064798,
+                                    "COM": 0.330663,
+                                    "FI": 0.587765,
+                                    "CA": 1.0
+                                }
+                            ]
+                        },
+                        "deductedIcfValues": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "deductedValuesByCf": [
+                            [
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0
+                            ]
+                        ],
+                        "socialSecurityStrategy": "Take ASAP",
+                        "investmentStrategy": "Conservative (20/80)",
+                        "advisoryFees": [
+                            0.0,
+                            8904.635916428,
+                            9550.074210958854,
+                            10123.606146241602,
+                            10440.475621376172,
+                            10369.52824564345,
+                            10811.144914227429,
+                            11051.817219229324,
+                            11500.798931609745,
+                            11878.400125513082,
+                            12183.19177741432,
+                            12806.52280027906,
+                            12562.971419277803,
+                            12328.973813018469,
+                            12262.935842864032,
+                            11870.90054728194,
+                            11968.471230175137,
+                            11859.549376128798,
+                            11818.844880932857,
+                            12120.691170256625,
+                            12798.037149967684,
+                            13089.6697665406,
+                            12693.883317183338,
+                            13143.042582236176,
+                            13581.622974619599,
+                            14471.851053200242,
+                            15366.134937763914,
+                            15921.02368315652,
+                            16197.074369660048,
+                            16439.604714824556,
+                            16517.310764759117,
+                            16389.256532219933,
+                            15978.781578391232,
+                            15887.50108732772,
+                            15608.48576673734
+                        ],
+                        "averageAdvisoryFees": [
+                            0.0,
+                            0.7930396358549064,
+                            0.7930396358549064,
+                            0.7930396358549064,
+                            0.7930396358549064,
+                            0.7930396358549064,
+                            0.7930396358549064,
+                            0.7930396358549064,
+                            0.7930396358549064,
+                            0.7930396358549064,
+                            0.7930396358549067,
+                            0.7930396358549064,
+                            0.7930396358549063,
+                            0.7930396358549064,
+                            0.7930396358549064,
+                            0.7930396358549064,
+                            0.7930396358549063,
+                            0.7930396358549063,
+                            0.7930396358549063,
+                            0.7930396358549063,
+                            0.7930396358549063,
+                            0.7930396358549063,
+                            0.7930396358549063,
+                            0.7930396358549063,
+                            0.7930396358549064,
+                            0.7930396358549063,
+                            0.7930396358549064,
+                            0.7930396358549064,
+                            0.7930396358549064,
+                            0.7930396358549064,
+                            0.7930396358549064,
+                            0.7930396358549064,
+                            0.7930396358549064,
+                            0.7930396358549063,
+                            0.7930396358549064
+                        ],
+                        "postTaxIncome": 10000,
+                        "postTaxIncomeDisc": 0,
+                        "selectedSim": 609,
+                        "preTaxRetIncome": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            35074.5,
+                            49412.53,
+                            27111.72,
+                            28972.44,
+                            30602.43,
+                            26142.03,
+                            21531.77,
+                            21239.69,
+                            22417.31,
+                            23394.55,
+                            23739.94,
+                            24032.06,
+                            26208.6,
+                            26463.83,
+                            26943.0,
+                            27928.53,
+                            29560.76,
+                            30726.14,
+                            25743.89,
+                            31179.16,
+                            32232.27,
+                            37549.14,
+                            39159.13,
+                            35536.76,
+                            35739.0,
+                            38749.62,
+                            33702.95,
+                            34344.49,
+                            30519.27,
+                            33753.45,
+                            35796.24
+                        ],
+                        "prevYearTaxableIncome": [
+                            0.0,
+                            94907.45,
+                            99728.15,
+                            97087.14,
+                            101981.04,
+                            146568.97,
+                            74435.81,
+                            78788.67,
+                            85557.72,
+                            72653.29,
+                            57708.22,
+                            56725.0,
+                            59900.27,
+                            62601.05,
+                            63726.75,
+                            64873.1,
+                            76311.03,
+                            75369.08,
+                            76368.58,
+                            79184.37,
+                            85273.82,
+                            87177.56,
+                            72942.54,
+                            88837.56,
+                            92176.92,
+                            109012.45,
+                            113840.83,
+                            102065.04,
+                            103989.33,
+                            111564.84,
+                            97864.9,
+                            99005.51,
+                            87888.82,
+                            97835.77,
+                            102806.39
+                        ],
+                        "prevYearStateTaxes": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            9790.1,
+                            13840.9,
+                            6627.58,
+                            7062.87,
+                            7738.62,
+                            6449.33,
+                            4954.82,
+                            4856.5,
+                            5174.03,
+                            5444.1,
+                            5556.68,
+                            5671.31,
+                            6815.1,
+                            6720.91,
+                            6820.86,
+                            7102.44,
+                            7711.38,
+                            7901.76,
+                            6478.25,
+                            8067.76,
+                            8401.69,
+                            10085.25,
+                            10568.08,
+                            9390.5,
+                            9582.93,
+                            10340.48,
+                            8970.49,
+                            9084.55,
+                            7972.88,
+                            8967.58,
+                            9464.64
+                        ],
+                        "prevYearTaxes": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            15284.4,
+                            25571.63,
+                            10484.14,
+                            11909.58,
+                            12863.81,
+                            9692.7,
+                            6576.94,
+                            6383.19,
+                            7243.28,
+                            7950.45,
+                            8183.26,
+                            8360.75,
+                            10693.5,
+                            11042.93,
+                            11422.14,
+                            12126.09,
+                            13149.38,
+                            14124.39,
+                            10565.64,
+                            14411.4,
+                            15130.58,
+                            18763.89,
+                            20291.05,
+                            17846.26,
+                            17856.07,
+                            20109.13,
+                            16432.46,
+                            16959.93,
+                            14246.38,
+                            16485.87,
+                            18031.6
+                        ],
+                        "prevYearNetCapGainLoss": [
+                            0.0,
+                            687.5,
+                            1631.97,
+                            751.63,
+                            3278.38,
+                            3476.92,
+                            4548.12,
+                            1175.91,
+                            8556.19,
+                            8006.17,
+                            1801.1,
+                            1280.56,
+                            617.91,
+                            298.13,
+                            784.25,
+                            1875.3,
+                            7142.6,
+                            1293.43,
+                            0.0,
+                            0.0,
+                            4990.77,
+                            0.0,
+                            0.0,
+                            1279.85,
+                            2436.53,
+                            8192.22,
+                            4991.61,
+                            -74.74,
+                            4712.61,
+                            1273.38,
+                            3637.63,
+                            1214.42,
+                            558.22,
+                            3030.69,
+                            -196.03
+                        ],
+                        "prevYearTaxableIncomeLessCapGains": [
+                            0.0,
+                            94219.95,
+                            98096.18,
+                            96335.51,
+                            98702.66,
+                            143092.04,
+                            69887.69,
+                            77612.76,
+                            77001.53,
+                            64647.11,
+                            55907.12,
+                            55444.44,
+                            59282.37,
+                            62302.91,
+                            62942.5,
+                            62997.8,
+                            69168.43,
+                            74075.64,
+                            76368.58,
+                            79184.37,
+                            80283.05,
+                            87177.56,
+                            72942.54,
+                            87557.71,
+                            89740.39,
+                            100820.23,
+                            108849.22,
+                            102139.78,
+                            99276.72,
+                            110291.46,
+                            94227.27,
+                            97791.08,
+                            87330.6,
+                            94805.07,
+                            103002.42
+                        ],
+                        "mmbrFirstNames": [
+                            "lisa"
+                        ],
+                        "cumRMDbyMembers": [
+                            [
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                32770.75,
+                                32249.82,
+                                31773.23,
+                                31746.73,
+                                30874.45,
+                                31134.74,
+                                31041.02,
+                                30966.4,
+                                31787.53,
+                                33591.74,
+                                34380.62,
+                                33358.94,
+                                34441.01,
+                                35328.88,
+                                37337.03,
+                                39359.53,
+                                40434.36,
+                                40631.99,
+                                40309.25,
+                                39556.02,
+                                38151.67,
+                                36078.28,
+                                34256.85,
+                                32085.37
+                            ]
+                        ],
+                        "taxcfHeaders": [
+                            "SS (lisa)",
+                            "Salary"
+                        ],
+                        "taxcfTypes": [
+                            "SocSecurity",
+                            "ICF"
+                        ],
+                        "accHeaders": [
+                            "lisa_Roth",
+                            "Rollover IRA1",
+                            "Cash"
+                        ],
+                        "depositcfIndices": [
+                        ],
+                        "taxAccTypes": [
+                            "0 Tax Free",
+                            "0 Tax Deferred",
+                            "Taxable"
+                        ],
+                        "taxableDeposits": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            21131.05,
+                            19432.52,
+                            17978.68,
+                            17606.79,
+                            16442.39,
+                            14526.14,
+                            14177.18,
+                            13623.4,
+                            13459.0,
+                            13630.98,
+                            13254.47,
+                            17215.06,
+                            12861.85,
+                            12696.61,
+                            9387.89,
+                            9800.4,
+                            14497.59,
+                            14492.98,
+                            11159.63,
+                            15453.06,
+                            13407.18,
+                            15159.02,
+                            10103.4,
+                            5889.13
+                        ],
+                        "accWithdrawals": [
+                            [
+                                0.0,
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                25474.5,
+                                125248.0,
+                                0.0
+                            ],
+                            [
+                                39812.53,
+                                48947.0,
+                                0.0
+                            ],
+                            [
+                                17511.72,
+                                58666.0,
+                                0.0
+                            ],
+                            [
+                                19358.89,
+                                57902.0,
+                                0.0
+                            ],
+                            [
+                                21002.43,
+                                36450.0,
+                                0.0
+                            ],
+                            [
+                                16542.03,
+                                26575.0,
+                                0.0
+                            ],
+                            [
+                                11931.77,
+                                25477.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                32770.75,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                32249.82,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                31773.23,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                31746.73,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                30874.45,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                31134.74,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                31041.02,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                30966.4,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                31787.53,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                33591.74,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                34380.62,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                33358.94,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                34441.01,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                35328.88,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                37337.03,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                39359.53,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                40434.36,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                40631.99,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                40309.25,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                39556.02,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                38151.67,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                36078.28,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                34256.85,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                32085.37,
+                                0.0
+                            ]
+                        ],
+                        "accBalances": [
+                            [
+                                100000.0,
+                                820000.0,
+                                210000.0
+                            ],
+                            [
+                                99367.15,
+                                834810.62,
+                                218671.01
+                            ],
+                            [
+                                103796.41,
+                                892022.06,
+                                238418.21
+                            ],
+                            [
+                                107355.48,
+                                942608.59,
+                                256593.33
+                            ],
+                            [
+                                82699.06,
+                                949791.52,
+                                258548.64
+                            ],
+                            [
+                                169193.27,
+                                836703.02,
+                                261858.65
+                            ],
+                            [
+                                213373.76,
+                                850784.28,
+                                281584.28
+                            ],
+                            [
+                                260269.27,
+                                822375.46,
+                                291598.51
+                            ],
+                            [
+                                311557.67,
+                                809937.97,
+                                307719.35
+                            ],
+                            [
+                                346423.57,
+                                812373.23,
+                                322493.0
+                            ],
+                            [
+                                373923.68,
+                                815947.98,
+                                334461.75
+                            ],
+                            [
+                                421608.46,
+                                806160.37,
+                                375456.88
+                            ],
+                            [
+                                416593.15,
+                                764320.74,
+                                390423.1
+                            ],
+                            [
+                                412168.53,
+                                724429.69,
+                                404255.11
+                            ],
+                            [
+                                413631.01,
+                                695253.42,
+                                423296.3
+                            ],
+                            [
+                                404102.81,
+                                648363.45,
+                                429987.84
+                            ],
+                            [
+                                411390.63,
+                                628921.68,
+                                452268.63
+                            ],
+                            [
+                                412182.74,
+                                599091.61,
+                                467316.63
+                            ],
+                            [
+                                415452.99,
+                                572878.39,
+                                484647.71
+                            ],
+                            [
+                                431079.93,
+                                562639.23,
+                                516336.35
+                            ],
+                            [
+                                460694.85,
+                                567700.46,
+                                565439.32
+                            ],
+                            [
+                                477093.94,
+                                553527.94,
+                                598821.4
+                            ],
+                            [
+                                468666.87,
+                                510391.86,
+                                605459.29
+                            ],
+                            [
+                                490194.12,
+                                499394.64,
+                                646131.66
+                            ],
+                            [
+                                513234.45,
+                                487538.54,
+                                689198.04
+                            ],
+                            [
+                                554198.99,
+                                489115.09,
+                                753595.26
+                            ],
+                            [
+                                597598.24,
+                                488058.11,
+                                822409.61
+                            ],
+                            [
+                                628770.3,
+                                473081.96,
+                                879805.93
+                            ],
+                            [
+                                648044.69,
+                                446951.87,
+                                921268.57
+                            ],
+                            [
+                                666275.43,
+                                419216.23,
+                                958345.24
+                            ],
+                            [
+                                678972.22,
+                                387648.96,
+                                992060.89
+                            ],
+                            [
+                                681596.08,
+                                350995.34,
+                                1009301.85
+                            ],
+                            [
+                                672578.24,
+                                310273.22,
+                                1011107.32
+                            ],
+                            [
+                                675751.99,
+                                277480.49,
+                                1025981.92
+                            ],
+                            [
+                                671986.23,
+                                243848.8,
+                                1026153.56
+                            ]
+                        ],
+                        "accDeposits": [
+                            [
+                                0.0,
+                                20000.0,
+                                10000.0
+                            ],
+                            [
+                                0.0,
+                                20000.0,
+                                10000.0
+                            ],
+                            [
+                                0.0,
+                                20000.0,
+                                10000.0
+                            ],
+                            [
+                                0.0,
+                                20000.0,
+                                10000.0
+                            ],
+                            [
+                                0.0,
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                0.0,
+                                21131.05
+                            ],
+                            [
+                                0.0,
+                                0.0,
+                                19432.52
+                            ],
+                            [
+                                0.0,
+                                0.0,
+                                17978.68
+                            ],
+                            [
+                                0.0,
+                                0.0,
+                                17606.79
+                            ],
+                            [
+                                0.0,
+                                0.0,
+                                16442.39
+                            ],
+                            [
+                                0.0,
+                                0.0,
+                                14526.14
+                            ],
+                            [
+                                0.0,
+                                0.0,
+                                14177.18
+                            ],
+                            [
+                                0.0,
+                                0.0,
+                                13623.4
+                            ],
+                            [
+                                0.0,
+                                0.0,
+                                13459.0
+                            ],
+                            [
+                                0.0,
+                                0.0,
+                                13630.98
+                            ],
+                            [
+                                0.0,
+                                0.0,
+                                13254.47
+                            ],
+                            [
+                                0.0,
+                                0.0,
+                                17215.06
+                            ],
+                            [
+                                0.0,
+                                0.0,
+                                12861.85
+                            ],
+                            [
+                                0.0,
+                                0.0,
+                                12696.61
+                            ],
+                            [
+                                0.0,
+                                0.0,
+                                9387.89
+                            ],
+                            [
+                                0.0,
+                                0.0,
+                                9800.4
+                            ],
+                            [
+                                0.0,
+                                0.0,
+                                14497.59
+                            ],
+                            [
+                                0.0,
+                                0.0,
+                                14492.98
+                            ],
+                            [
+                                0.0,
+                                0.0,
+                                11159.63
+                            ],
+                            [
+                                0.0,
+                                0.0,
+                                15453.06
+                            ],
+                            [
+                                0.0,
+                                0.0,
+                                13407.18
+                            ],
+                            [
+                                0.0,
+                                0.0,
+                                15159.02
+                            ],
+                            [
+                                0.0,
+                                0.0,
+                                10103.4
+                            ],
+                            [
+                                0.0,
+                                0.0,
+                                5889.13
+                            ]
+                        ],
+                        "taxCashflows": [
+                            [
+                                0.0,
+                                80000.0
+                            ],
+                            [
+                                0.0,
+                                80000.0
+                            ],
+                            [
+                                0.0,
+                                80000.0
+                            ],
+                            [
+                                4800.0,
+                                80000.0
+                            ],
+                            [
+                                9600.0,
+                                0.0
+                            ],
+                            [
+                                9600.0,
+                                0.0
+                            ],
+                            [
+                                9600.0,
+                                0.0
+                            ],
+                            [
+                                9613.56,
+                                0.0
+                            ],
+                            [
+                                9600.0,
+                                0.0
+                            ],
+                            [
+                                9600.0,
+                                0.0
+                            ],
+                            [
+                                9600.0,
+                                0.0
+                            ],
+                            [
+                                9600.0,
+                                0.0
+                            ],
+                            [
+                                9600.0,
+                                0.0
+                            ],
+                            [
+                                9600.0,
+                                0.0
+                            ],
+                            [
+                                9600.0,
+                                0.0
+                            ],
+                            [
+                                9600.0,
+                                0.0
+                            ],
+                            [
+                                9600.0,
+                                0.0
+                            ],
+                            [
+                                9600.0,
+                                0.0
+                            ],
+                            [
+                                9600.0,
+                                0.0
+                            ],
+                            [
+                                9600.0,
+                                0.0
+                            ],
+                            [
+                                9600.0,
+                                0.0
+                            ],
+                            [
+                                9600.0,
+                                0.0
+                            ],
+                            [
+                                9600.0,
+                                0.0
+                            ],
+                            [
+                                9600.0,
+                                0.0
+                            ],
+                            [
+                                9600.0,
+                                0.0
+                            ],
+                            [
+                                9600.0,
+                                0.0
+                            ],
+                            [
+                                9600.0,
+                                0.0
+                            ],
+                            [
+                                9600.0,
+                                0.0
+                            ],
+                            [
+                                9600.0,
+                                0.0
+                            ],
+                            [
+                                9600.0,
+                                0.0
+                            ],
+                            [
+                                9600.0,
+                                0.0
+                            ],
+                            [
+                                9600.0,
+                                0.0
+                            ],
+                            [
+                                9600.0,
+                                0.0
+                            ],
+                            [
+                                9600.0,
+                                0.0
+                            ],
+                            [
+                                9600.0,
+                                0.0
+                            ]
+                        ],
+                        "accdetails": [
+                            {
+                                "ati": 100000,
+                                "ma_details": [
+                                    {
+                                        "ma": {
+                                            "US Equity - Large Cap": 9,
+                                            "US Equity - Mid Cap": 3,
+                                            "Int'l Developed Mkts": 5,
+                                            "Real Estate Securities": 3,
+                                            "Fixed Income": 78,
+                                            "Cash": 2
+                                        },
+                                        "ma_name": "Conservative (20/80)",
+                                        "ma_startyear": 0
+                                    }
+                                ],
+                                "name": "lisa_Roth"
+                            },
+                            {
+                                "ati": 800000,
+                                "ma_details": [
+                                    {
+                                        "ma": {
+                                            "US Equity - Large Cap": 9,
+                                            "US Equity - Mid Cap": 3,
+                                            "Int'l Developed Mkts": 5,
+                                            "Real Estate Securities": 3,
+                                            "Fixed Income": 78,
+                                            "Cash": 2
+                                        },
+                                        "ma_name": "Conservative (20/80)",
+                                        "ma_startyear": 0
+                                    }
+                                ],
+                                "name": "Rollover IRA1"
+                            },
+                            {
+                                "ati": 200000,
+                                "ma_details": [
+                                    {
+                                        "ma": {
+                                            "US Equity - Large Cap": 9,
+                                            "US Equity - Mid Cap": 3,
+                                            "Int'l Developed Mkts": 5,
+                                            "Real Estate Securities": 3,
+                                            "Fixed Income": 78,
+                                            "Cash": 2
+                                        },
+                                        "ma_name": "Conservative (20/80)",
+                                        "ma_startyear": 0
+                                    }
+                                ],
+                                "name": "Cash"
+                            }
+                        ],
+                        "annuityBalHeaders": [
+                        ],
+                        "annuityBalances": [
+                            [
+                            ],
+                            [
+                            ],
+                            [
+                            ],
+                            [
+                            ],
+                            [
+                            ],
+                            [
+                            ],
+                            [
+                            ],
+                            [
+                            ],
+                            [
+                            ],
+                            [
+                            ],
+                            [
+                            ],
+                            [
+                            ],
+                            [
+                            ],
+                            [
+                            ],
+                            [
+                            ],
+                            [
+                            ],
+                            [
+                            ],
+                            [
+                            ],
+                            [
+                            ],
+                            [
+                            ],
+                            [
+                            ],
+                            [
+                            ],
+                            [
+                            ],
+                            [
+                            ],
+                            [
+                            ],
+                            [
+                            ],
+                            [
+                            ],
+                            [
+                            ],
+                            [
+                            ],
+                            [
+                            ],
+                            [
+                            ],
+                            [
+                            ],
+                            [
+                            ],
+                            [
+                            ],
+                            [
+                            ]
+                        ],
+                        "preRetirementSavings": {
+                            "taxableSavings": [
+                                10000.0,
+                                10000.0,
+                                10000.0,
+                                10000.0
+                            ],
+                            "taxFreeSavings1": [
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0
+                            ],
+                            "taxDeferredSavings1": [
+                                20000.0,
+                                20000.0,
+                                20000.0,
+                                20000.0
+                            ]
+                        },
+                        "mmbrsExpLifeSpan": {
+                            "Mmbr1LifeExpInYears": 35
+                        },
+                        "bracketName": "2020 Federal Tax Bracket",
+                        "taxableAccName": "Cash",
+                        "selectedDynStg": {
+                            "strategyName": "Tax 20%",
+                            "targetedTaxRate": 20,
+                            "disbursalStrategy": 0
+                        },
+                        "targetedDisbursalsByAccount": [
+                            [
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                125248.0,
+                                48947.0,
+                                58666.0,
+                                57902.0,
+                                36450.0,
+                                26575.0,
+                                25477.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0,
+                                0.0
+                            ]
+                        ],
+                        "targetedDisbursals": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            125248.0,
+                            48947.0,
+                            58666.0,
+                            57902.0,
+                            36450.0,
+                            26575.0,
+                            25477.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "ttdIncrementalTaxes": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            37574.890233795304,
+                            14684.053827726766,
+                            17599.790418549117,
+                            17370.58145254076,
+                            10934.464989148226,
+                            7971.970215803448,
+                            7642.594316952767,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "rothDeposits": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            125248.0,
+                            48947.0,
+                            58666.0,
+                            57902.0,
+                            36450.0,
+                            26575.0,
+                            25477.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "effectiveTaxRateForLegacy": 0,
+                        "retirementExpenses": {
+                        },
+                        "adjustedRetirementExpenses": {
+                        },
+                        "promptFg": 0,
+                        "fullOpt": false,
+                        "analytics_version_no": 2,
+                        "remarks": "This plan invests in the Conservative (20/80) portfolio and uses the Take ASAP strategy for Social Security benefits.This plan makes discretionary disbursals from Qualified accounts targeting a 20% effective tax rate, which are fully converted to Roth accounts.",
+                        "showDetailedCashFlows": false
+                    }
+                ]
+            },
+            "ScenarioSets": {
+                "_id": "SS-NM-20200415",
+                "name": "NM 04/15/2020",
+                "scenario_set_type": "pre_gen",
+                "type": "scenario_set",
+                "num_path_years": 100,
+                "ac_return_type": "nominal",
+                "model_allocations": [
+                    {
+                        "_id": 0,
+                        "name": "Conservative (0/100)",
+                        "advisoryFees": 0.715,
+                        "LC": 0,
+                        "MC": 0,
+                        "SC": 0,
+                        "ID": 0,
+                        "EM": 0,
+                        "RE": 0,
+                        "COM": 0,
+                        "FI": 98,
+                        "CA": 2
+                    },
+                    {
+                        "_id": 1,
+                        "name": "Conservative (10/90)",
+                        "advisoryFees": 0.744,
+                        "LC": 10,
+                        "MC": 0,
+                        "SC": 0,
+                        "ID": 0,
+                        "EM": 0,
+                        "RE": 0,
+                        "COM": 0,
+                        "FI": 88,
+                        "CA": 2
+                    },
+                    {
+                        "_id": 2,
+                        "name": "Conservative (20/80)",
+                        "advisoryFees": 0.7868,
+                        "LC": 9,
+                        "MC": 3,
+                        "SC": 0,
+                        "ID": 5,
+                        "EM": 0,
+                        "RE": 3,
+                        "COM": 0,
+                        "FI": 78,
+                        "CA": 2
+                    },
+                    {
+                        "_id": 3,
+                        "name": "Moderately Conservative (30/70)",
+                        "advisoryFees": 0.8359,
+                        "LC": 11,
+                        "MC": 3,
+                        "SC": 0,
+                        "ID": 7,
+                        "EM": 3,
+                        "RE": 3,
+                        "COM": 3,
+                        "FI": 68,
+                        "CA": 2
+                    },
+                    {
+                        "_id": 4,
+                        "name": "Moderately Conservative (40/60)",
+                        "advisoryFees": 0.8794,
+                        "LC": 13,
+                        "MC": 5,
+                        "SC": 3,
+                        "ID": 8,
+                        "EM": 4,
+                        "RE": 4,
+                        "COM": 3,
+                        "FI": 58,
+                        "CA": 2
+                    },
+                    {
+                        "_id": 5,
+                        "name": "Balanced (50/50)",
+                        "advisoryFees": 0.9172,
+                        "LC": 18,
+                        "MC": 5,
+                        "SC": 3,
+                        "ID": 11,
+                        "EM": 5,
+                        "RE": 4,
+                        "COM": 4,
+                        "FI": 48,
+                        "CA": 2
+                    },
+                    {
+                        "_id": 6,
+                        "name": "Balanced (60/40)",
+                        "advisoryFees": 0.9552,
+                        "LC": 23,
+                        "MC": 6,
+                        "SC": 3,
+                        "ID": 13,
+                        "EM": 6,
+                        "RE": 4,
+                        "COM": 5,
+                        "FI": 38,
+                        "CA": 2
+                    },
+                    {
+                        "_id": 7,
+                        "name": "Aggressive (70/30)",
+                        "advisoryFees": 0.988,
+                        "LC": 29,
+                        "MC": 7,
+                        "SC": 3,
+                        "ID": 16,
+                        "EM": 6,
+                        "RE": 4,
+                        "COM": 5,
+                        "FI": 28,
+                        "CA": 2
+                    },
+                    {
+                        "_id": 8,
+                        "name": "Aggressive (80/20)",
+                        "advisoryFees": 1.0271,
+                        "LC": 32,
+                        "MC": 8,
+                        "SC": 3,
+                        "ID": 20,
+                        "EM": 7,
+                        "RE": 5,
+                        "COM": 5,
+                        "FI": 18,
+                        "CA": 2
+                    },
+                    {
+                        "_id": 9,
+                        "name": "Very Aggressive (90/10)",
+                        "advisoryFees": 1.0653,
+                        "LC": 36,
+                        "MC": 9,
+                        "SC": 4,
+                        "ID": 23,
+                        "EM": 8,
+                        "RE": 5,
+                        "COM": 5,
+                        "FI": 8,
+                        "CA": 2
+                    },
+                    {
+                        "_id": 10,
+                        "name": "Very Aggressive (98/2)",
+                        "advisoryFees": 1.0986,
+                        "LC": 38,
+                        "MC": 11,
+                        "SC": 5,
+                        "ID": 25,
+                        "EM": 10,
+                        "RE": 5,
+                        "COM": 4,
+                        "FI": 0,
+                        "CA": 2
+                    }
+                ],
+                "asset_classes": [
+                    {
+                        "_id": 0,
+                        "name": "Inflation",
+                        "abbr": "Infln",
+                        "mean": 2.1,
+                        "stddev": 2.7
+                    },
+                    {
+                        "_id": 1,
+                        "name": "US Equity - Large Cap",
+                        "abbr": "LC",
+                        "mean": 6.8,
+                        "stddev": 13.6,
+                        "incomereturn": 2.1,
+                        "capgain": 50,
+                        "incomereturntaxfree": 0
+                    },
+                    {
+                        "_id": 2,
+                        "name": "US Equity - Mid Cap",
+                        "abbr": "MC",
+                        "mean": 7.9,
+                        "stddev": 15.3,
+                        "incomereturn": 1.8,
+                        "capgain": 50,
+                        "incomereturntaxfree": 0
+                    },
+                    {
+                        "_id": 3,
+                        "name": "US Equity - Small Cap",
+                        "abbr": "SC",
+                        "mean": 7.8,
+                        "stddev": 17.6,
+                        "incomereturn": 1.5,
+                        "capgain": 50,
+                        "incomereturntaxfree": 0
+                    },
+                    {
+                        "_id": 4,
+                        "name": "Int'l Developed Mkts",
+                        "abbr": "ID",
+                        "mean": 6.4,
+                        "stddev": 14.9,
+                        "incomereturn": 3.3,
+                        "capgain": 50,
+                        "incomereturntaxfree": 0
+                    },
+                    {
+                        "_id": 5,
+                        "name": "Int'l Emerging Mkts",
+                        "abbr": "EM",
+                        "mean": 7.7,
+                        "stddev": 19.3,
+                        "incomereturn": 2.8,
+                        "capgain": 50,
+                        "incomereturntaxfree": 0
+                    },
+                    {
+                        "_id": 6,
+                        "name": "Real Estate Securities",
+                        "abbr": "RE",
+                        "mean": 6.8,
+                        "stddev": 17.9,
+                        "incomereturn": 4.5,
+                        "capgain": 20,
+                        "incomereturntaxfree": 0
+                    },
+                    {
+                        "_id": 7,
+                        "name": "Commodities",
+                        "abbr": "COM",
+                        "mean": 3.6,
+                        "stddev": 16.3,
+                        "incomereturn": 0,
+                        "capgain": 50,
+                        "incomereturntaxfree": 0
+                    },
+                    {
+                        "_id": 8,
+                        "name": "Fixed Income",
+                        "abbr": "FI",
+                        "mean": 4.9,
+                        "stddev": 3.9,
+                        "incomereturn": 4.9,
+                        "capgain": 0,
+                        "incomereturntaxfree": 0
+                    },
+                    {
+                        "_id": 9,
+                        "name": "Cash",
+                        "abbr": "CA",
+                        "mean": 3.3,
+                        "stddev": 3,
+                        "incomereturn": 3.3,
+                        "capgain": 0,
+                        "incomereturntaxfree": 0
+                    }
+                ],
+                "correlations": [
+                    {
+                        "_id": 0,
+                        "name": "Infln",
+                        "Infln": 1.0
+                    },
+                    {
+                        "_id": 1,
+                        "name": "LC",
+                        "Infln": 0.12952,
+                        "LC": 1.0
+                    },
+                    {
+                        "_id": 2,
+                        "name": "MC",
+                        "Infln": 0.115767,
+                        "LC": 0.913212,
+                        "MC": 1.0
+                    },
+                    {
+                        "_id": 3,
+                        "name": "SC",
+                        "Infln": 0.101561,
+                        "LC": 0.902773,
+                        "MC": 0.937478,
+                        "SC": 1.0
+                    },
+                    {
+                        "_id": 4,
+                        "name": "ID",
+                        "Infln": 0.100338,
+                        "LC": 0.78345,
+                        "MC": 0.715556,
+                        "SC": 0.706358,
+                        "ID": 1.0
+                    },
+                    {
+                        "_id": 5,
+                        "name": "EM",
+                        "Infln": 0.089626,
+                        "LC": 0.803722,
+                        "MC": 0.733858,
+                        "SC": 0.725291,
+                        "ID": 0.729625,
+                        "EM": 1.0
+                    },
+                    {
+                        "_id": 6,
+                        "name": "RE",
+                        "Infln": 0.069075,
+                        "LC": 0.622836,
+                        "MC": 0.568844,
+                        "SC": 0.564642,
+                        "ID": 0.415957,
+                        "EM": 0.424732,
+                        "RE": 1.0
+                    },
+                    {
+                        "_id": 7,
+                        "name": "COM",
+                        "Infln": 0.589063,
+                        "LC": 0.362017,
+                        "MC": 0.328562,
+                        "SC": 0.31954,
+                        "ID": 0.281432,
+                        "EM": 0.284955,
+                        "RE": 0.219609,
+                        "COM": 1.0
+                    },
+                    {
+                        "_id": 8,
+                        "name": "FI",
+                        "Infln": 0.406062,
+                        "LC": 0.190103,
+                        "MC": 0.170148,
+                        "SC": 0.149768,
+                        "ID": -0.036677,
+                        "EM": -0.064906,
+                        "RE": 0.238964,
+                        "COM": 0.271144,
+                        "FI": 1.0
+                    },
+                    {
+                        "_id": 9,
+                        "name": "CA",
+                        "Infln": 0.490499,
+                        "LC": 0.232909,
+                        "MC": 0.207607,
+                        "SC": 0.181794,
+                        "ID": 0.259045,
+                        "EM": 0.251722,
+                        "RE": 0.064798,
+                        "COM": 0.330663,
+                        "FI": 0.587765,
+                        "CA": 1.0
+                    }
+                ]
+            }
+        }
+    }
+}

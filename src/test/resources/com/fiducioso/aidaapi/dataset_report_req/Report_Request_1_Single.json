@@ -1,0 +1,450 @@
+{
+	"version": 1,
+	"plans": [
+		{
+			"plan": {
+				"version": 1,
+				"household": {
+					"id": "/institution_household/m4nn1ng",
+					"displayName": "Brady",
+					"members": [
+						{
+							"id": "/member/peter",
+							"firstName": "peter",
+							"lastName": "brady",
+							"birthYear": 1958,
+							"birthMonth": 3,
+							"birthDayOfMonth": 24,
+							"gender": "M",
+							"lifespanAge": 90
+						}
+					],
+					"expenses": [
+						{
+							"id": "/expense/base",
+							"desiredSpending": true,
+							"type": "living",
+							"frequency": "annual",
+							"amount": 2000,
+							"start": {
+								"type": "event",
+								"event": "plan_start"
+							},
+							"duration": {
+								"type": "event",
+								"event": "plan_horizon"
+							},
+							"variation": {
+								"type": "phased"
+							},
+							"displayName": "Desired Income"
+						}
+					],
+					"preferences": {
+						"maxAnnuitization": 20,
+						"riskMappedPortfolioId": "/portfolio/conservative_20_80"
+					},
+					"accounts": [
+						{
+							"id": "NQ1",
+							"taxType": "taxable",
+							"displayName": "NQ1",
+							"balance": 20000,
+							"costBasis": 0,
+							"heldAway": true,
+							"extensions": {
+								"type": "held_away",
+								"keepCurrentAllocation": true
+							},
+							"currentAllocationPortfolioId": "/portfolio/balanced_60_40"
+						},
+						{
+							"id": "Q1",
+							"taxType": "tax_deferred",
+							"displayName": "Q1",
+							"memberId": "/member/peter",
+							"balance": 40000,
+							"rmdWithdrawalMethodology": "pro_rata",
+							"extensions": {
+								"type": "advisory",
+								"keepCurrentAllocation": true
+							},
+							"currentAllocationPortfolioId": "/portfolio/moderately_conservative_40_60"
+						},
+						{
+							"id": "R1",
+							"taxType": "tax_free",
+							"displayName": "R1",
+							"memberId": "/member/peter",
+							"balance": 10000,
+							"extensions": {
+								"type": "brokerage",
+								"keepCurrentAllocation": true
+							},
+							"currentAllocationPortfolioId": "/portfolio/conservative_0_100"
+						}
+					],
+					"extensions": {
+						"existingLifeInsurancePolicies": [
+							{
+								"id": "/life_insurance/peter",
+								"displayName": "Peter Policy",
+								"cashFlowStartYear": 2021,
+								"costBasisAmount": 500,
+						
+								
+								"owner": {
+									"party": "other"
+			
+								},
+								"insured": {
+									"party": "other"
+									
+								},
+								
+								"cashFlowAmount": [
+									100001,
+									100002,
+									100003,
+									100004,
+									100005,
+									100006,
+									100007,
+									100008,
+									100000,
+									100000,
+									100000,
+									100000,
+									100000,
+									100000,
+									100000,
+									100000,
+									100000,
+									100000,
+									100000,
+									100000,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0
+								],
+								"cashFlowTaxableAmount": [
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0,
+									0
+								],
+								"netWorth": [
+									118565,
+									123972,
+									129617,
+									135502,
+									141632,
+									148014,
+									102024,
+									106348,
+									110804,
+									168026,
+									175539,
+									183356,
+									191475,
+									199910,
+									208643,
+									217630,
+									226864,
+									236340,
+									246107,
+									256159,
+									266495,
+									277106,
+									287997,
+									299154,
+									310572,
+									322238,
+									334122,
+									346184,
+									358393,
+									370709,
+									383063,
+									395396,
+									407666,
+									419743,
+									431610,
+									443262,
+									454749,
+									466225,
+									477660,
+									489000,
+									500157,
+									510952,
+									521266,
+									530900,
+									540223,
+									549186,
+									558248,
+									566934,
+									575242,
+									583101,
+									590443,
+									597114,
+									602911,
+									607654,
+									611241,
+									613525,
+									614290,
+									613395,
+									610670,
+									606305,
+									599745,
+									590480,
+									578685,
+									563873,
+									545850,
+									524858,
+									517407
+								],
+								"deathBenefitAmount": [
+									580000,
+									335779,
+									340498,
+									345388,
+									350437,
+									355624,
+									310136,
+									315103,
+									320091,
+									376139,
+									382323,
+									388644,
+									395095,
+									401683,
+									408378,
+									415092,
+									421810,
+									428545,
+									435404,
+									442368,
+									449422,
+									456571,
+									463810,
+									471131,
+									478521,
+									485944,
+									493379,
+									501004,
+									508827,
+									516697,
+									524563,
+									532402,
+									539938,
+									547508,
+									555091,
+									562708,
+									570186,
+									576747,
+									582889,
+									589056,
+									595527,
+									602637,
+									610152,
+									618099,
+									624406,
+									629731,
+									635240,
+									640357,
+									645137,
+									649554,
+									653608,
+									657265,
+									660272,
+									662449,
+									663616,
+									663679,
+									662519,
+									659901,
+									655577,
+									649011,
+									640571,
+									629433,
+									615687,
+									599239,
+									579553,
+									555827,
+									517407
+								]
+							}
+						]
+					}
+				},
+				"strategies": {
+					"investments": {
+						"optimizationType": "one_of",
+						"options": [
+							{
+								"id": "/strategy/investment/balanced6040",
+								"strategyType": "built_in",
+								"builtInStrategy": "fixed",
+								"displayName": "Balanced (60/40)",
+								"portfolioId": "/portfolio/balanced_60_40"
+							}
+						]
+					},
+					"annuities": {
+						"optimizationType": "none",
+						"newPurchases": {
+							"extensions": {
+								"PDIAs": [
+								]
+							},
+							"incomeAnnuities": [
+							],
+							"purchaseDetails": [
+							]
+						}
+					},
+					"existingAnnuities": {
+						"variableAnnuities": {
+							"optimizationType": "none",
+							"annuitizationDetails": [
+							]
+						}
+					},
+					"taxTargetedDisbursals": {
+						"optimizationType": "one_of",
+						"options": [
+						]
+					},
+					"taxableAccountDisbursals": {
+						"optimizationType": "one_of",
+						"options": [
+						]
+					},
+					"withdrawalOrder": {
+						"optimizationType": "one_of",
+						"options": [
+						]
+					}
+				},
+				"plan": {
+					"name": "My Plan",
+					"safeIncome": false,
+					"parameters": {
+						"useFederalTaxBracket": true,
+						"stateEffectiveTaxRate": 10,
+						"legacyEffectiveTaxRate": 50,
+						"planStartYear": 2021,
+						"planStartMonth": 8,
+						"cmaId": "/cma/nm/20200510"
+					}
+				}
+			},
+			"details": true,
+			"displaySim": false
+		}
+	]
+}

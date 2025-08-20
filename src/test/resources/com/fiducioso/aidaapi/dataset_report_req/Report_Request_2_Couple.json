@@ -1,0 +1,265 @@
+{
+	"version": 1,
+	"plans": [
+		{
+			"plan": {
+				"version": 1,
+				"household": {
+					"id": "/household/bailey",
+					"displayName": "Bailey",
+					"members": [
+						{
+							"id": "/member/george",
+							"firstName": "George",
+							"lastName": "Bailey",
+							"birthYear": 1948,
+							"birthMonth": 2,
+							"birthDayOfMonth": 7,
+							"gender": "M",
+							"lifespanAge": 90
+						},
+						{
+							"id": "/member/lisa",
+							"firstName": "Lisa",
+							"lastName": "Bailey",
+							"birthYear": 1948,
+							"birthMonth": 2,
+							"birthDayOfMonth": 7,
+							"gender": "M",
+							"lifespanAge": 92
+						}
+					],
+					"preferences": {
+						"maxAnnuitization": 40,
+						"riskMappedPortfolioId": "/portfolio/conservative_20_80"
+					},
+					"expenses": [
+						{
+							"id": "desired_spending",
+							"displayName": "Desired Spending",
+							"desiredSpending": true,
+							"type": "living",
+							"frequency": "annual",
+							"amount": 40000,
+							"start": {
+								"type": "event",
+								"event": "first_retirement"
+							},
+							"duration": {
+								"type": "event",
+								"event": "plan_horizon"
+							},
+							"variation": {
+								"type": "phased"
+							}
+						}
+					],
+					"accounts": [
+						{
+							"id": "NQ1",
+							"displayName": "BrokerageNQ1",
+							"taxType": "taxable",
+							"balance": 100000,
+							"costBasis": 80,
+							"extensions": {
+								"type": "brokerage"
+							},
+							"currentAllocationPortfolioId": "/portfolio/conservative_0_100"
+						},
+						{
+							"id": "NQ2",
+							"displayName": "BrokerageNQ2",
+							"taxType": "taxable",
+							"balance": 100000,
+							"costBasis": 50,
+							"extensions": {
+								"type": "brokerage"
+							},
+							"currentAllocationPortfolioId": "/portfolio/balanced_50_50"
+						},
+						{
+							"id": "NQ3",
+							"displayName": "BrokerageNQ3",
+							"taxType": "taxable",
+							"balance": 100000,
+							"costBasis": 100,
+							"extensions": {
+								"type": "brokerage"
+							},
+							"currentAllocationPortfolioId": "/portfolio/very_aggressive_98_2"
+						},
+						{
+							"id": "qualified1",
+							"displayName": "George Qual",
+							"taxType": "tax_deferred",
+							"memberId": "/member/george",
+							"balance": 100000,
+							"rmdWithdrawalMethodology": "cumulative_sequential",
+							"extensions": {
+								"type": "brokerage"
+							},
+							"currentAllocationPortfolioId": "/portfolio/conservative_20_80"
+						},
+						{
+							"id": "qualified2",
+							"displayName": "Lisa Qual",
+							"taxType": "tax_deferred",
+							"memberId": "/member/lisa",
+							"balance": 100000,
+							"rmdWithdrawalMethodology": "cumulative_sequential",
+							"extensions": {
+								"type": "brokerage"
+							},
+							"currentAllocationPortfolioId": "/portfolio/conservative_20_80"
+						},
+						{
+							"id": "roth1",
+							"displayName": "George Roth",
+							"taxType": "tax_free",
+							"memberId": "/member/george",
+							"balance": 10000,
+							"extensions": {
+								"type": "brokerage"
+							},
+							"currentAllocationPortfolioId": "/portfolio/conservative_20_80"
+						},
+						{
+							"id": "roth2",
+							"displayName": "Lisa Roth",
+							"taxType": "tax_free",
+							"memberId": "/member/lisa",
+							"balance": 10000,
+							"extensions": {
+								"type": "brokerage"
+							},
+							"currentAllocationPortfolioId": "/portfolio/conservative_20_80"
+						}
+					],
+					"incomingCashFlows": [
+						{
+							"id": "icf",
+							"displayName": "ICF",
+							"frequency": "annual",
+							"amount": 100,
+							"start": {
+								"type": "calendar_year",
+								"calendarYear": 2021
+							},
+							"duration": {
+								"type": "event",
+								"event": "plan_horizon"
+							},
+							"variation": {
+								"type": "nominal"
+							},
+							"survivorBenefit": 100,
+							"taxablePercent": 0
+						}
+					],
+					"existingVariableAnnuities": [
+						{
+							"id": "existing_va1",
+							"displayName": "Existing VA1",
+							"growthPhaseYears": 0,
+							"compoundedReturn": 4.0,
+							"guaranteedBasePercent": 200,
+							"incomePayoutRate": 4.0,
+							"mortExpAdminFees": 0.1,
+							"riderFees": 0.5,
+							"assetAllocationPortfolioId": "/portfolio/conservative_20_80",
+							"contractValueAtPlanStart": 10000,
+							"incomeBaseAtPlanStart": 5000,
+							"taxType": "tax_deferred",
+							"memberId": "/member/george",
+							"extensions": {
+								"portfolioExpenses": 0.01,
+								"guaranteedBase": false,
+								"rmdsIfTaxDeferred": true,
+								"alternativeTaxation": true
+							}
+						},
+						{
+							"id": "existing_va2",
+							"displayName": "Existing VA2",
+							"growthPhaseYears": 0,
+							"compoundedReturn": 4.0,
+							"guaranteedBasePercent": 200,
+							"incomePayoutRate": 4.0,
+							"mortExpAdminFees": 0.1,
+							"riderFees": 0.5,
+							"assetAllocationPortfolioId": "/portfolio/conservative_20_80",
+							"contractValueAtPlanStart": 10000,
+							"incomeBaseAtPlanStart": 5000,
+							"taxType": "tax_deferred",
+							"memberId": "/member/george",
+							"extensions": {
+								"portfolioExpenses": 0.01,
+								"guaranteedBase": false,
+								"rmdsIfTaxDeferred": true,
+								"alternativeTaxation": true
+							}
+						},
+						{
+							"id": "existing_va3",
+							"displayName": "Existing VA3",
+							"growthPhaseYears": 0,
+							"compoundedReturn": 4.0,
+							"guaranteedBasePercent": 200,
+							"incomePayoutRate": 4.0,
+							"mortExpAdminFees": 0.1,
+							"riderFees": 0.5,
+							"assetAllocationPortfolioId": "/portfolio/conservative_20_80",
+							"contractValueAtPlanStart": 10000,
+							"incomeBaseAtPlanStart": 5000,
+							"taxType": "tax_deferred",
+							"memberId": "/member/george",
+							"extensions": {
+								"portfolioExpenses": 0.01,
+								"guaranteedBase": false,
+								"rmdsIfTaxDeferred": true,
+								"alternativeTaxation": true
+							}
+						}
+					]
+				},
+				"strategies": {
+					"investments": {
+						"optimizationType": "one_of",
+						"options": [
+							{
+								"id": "/strategy/investment/cons2080",
+								"displayName": "Conservative 20/80",
+								"strategyType": "built_in",
+								"builtInStrategy": "fixed",
+								"portfolioId": "/portfolio/conservative_20_80"
+							}
+						]
+					},
+					"taxableAccountDisbursals": {
+						"optimizationType": "one_of",
+						"options": [
+							{
+								"strategyType": "built_in",
+								"builtInStrategy": "minimize_cap_gains"
+							}
+						]
+					}
+				},
+				"plan": {
+					"name": "Aida Safe Plan",
+					"safeIncome": false,
+					"parameters": {
+						"useFederalTaxBracket": true,
+						"stateEffectiveTaxRate": 10,
+						"legacyEffectiveTaxRate": 0,
+						"planStartYear": 2021,
+						"planStartMonth": 1,
+						"cmaId": "/cma/nm/20200510"
+					}
+				}
+			},
+			"details": true,
+			"displaySim": false
+		}
+	]
+}

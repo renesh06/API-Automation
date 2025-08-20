@@ -1,0 +1,1663 @@
+{
+	"version": 1,
+	"type": "annual",
+	"disbursalDate": {
+		"year": 2021,
+		"month": 11,
+		"dayOfMonth": 20
+	},
+	"chosenPlan": {
+		"requestId": "14d56208-5aef-444b-9532-568e36ac07b4",
+		"request": {
+			"version": 1,
+			"household": {
+				"id": "/institution_household/m4nn1ng",
+				"displayName": "Brady",
+				"members": [
+					{
+						"id": "/member/peter",
+						"firstName": "peter",
+						"lastName": "brady",
+						"birthYear": 1958,
+						"birthMonth": 3,
+						"birthDayOfMonth": 24,
+						"gender": "M",
+						"lifespanAge": 90
+					},
+					{
+						"id": "/member/lisa",
+						"firstName": "lisa",
+						"lastName": "brady",
+						"birthYear": 1960,
+						"birthMonth": 7,
+						"birthDayOfMonth": 4,
+						"gender": "F",
+						"lifespanAge": 80
+					}
+				],
+				"preferences": {
+					"maxAnnuitization": 20,
+					"riskMappedPortfolioId": "/portfolio/conservative_20_80"
+				},
+				"expenses": [
+					{
+						"id": "/expense/base",
+						"desiredSpending": true,
+						"type": "living",
+						"frequency": "annual",
+						"amount": 2000,
+						"start": {
+							"type": "event",
+							"event": "plan_start"
+						},
+						"duration": {
+							"type": "event",
+							"event": "plan_horizon"
+						},
+						"variation": {
+							"type": "phased"
+						},
+						"displayName": "Desired Income"
+					}
+				],
+				"accounts": [
+					{
+						"id": "NQ1",
+						"taxType": "taxable",
+						"displayName": "NQ1",
+						"balance": 20000,
+						"costBasis": 0,
+						"heldAway": true,
+						"currentAllocationPortfolioId": "/portfolio/balanced_60_40",
+						"extensions": {
+							"type": "held_away",
+							"keepCurrentAllocation": true
+						}
+					},
+					{
+						"id": "Q1",
+						"taxType": "tax_deferred",
+						"displayName": "Q1",
+						"memberId": "/member/peter",
+						"balance": 100000,
+						"rmdWithdrawalMethodology": "pro_rata",
+						"currentAllocationPortfolioId": "/portfolio/moderately_conservative_40_60",
+						"extensions": {
+							"type": "advisory",
+							"keepCurrentAllocation": true
+						}
+					},
+					{
+						"id": "R1",
+						"taxType": "tax_free",
+						"displayName": "R1",
+						"memberId": "/member/peter",
+						"balance": 10000,
+						"currentAllocationPortfolioId": "/portfolio/conservative_0_100",
+						"extensions": {
+							"type": "brokerage",
+							"keepCurrentAllocation": true
+						}
+					}
+				],
+				"existingIncomeAnnuities": [
+					{
+						"id": "exIncAnn1",
+						"displayName": "EXIA1",
+						"amount": 1000,
+						"payoutStartYear": 2021,
+						"taxablePercent": 30,
+						"memberId": "/member/peter",
+						"variation": {
+							"type": "real",
+							"adjustment": 0
+						},
+						"taxType": "tax_deferred"
+					}
+				]
+			},
+			"strategies": {
+				"investments": {
+					"optimizationType": "one_of",
+					"options": [
+						{
+							"id": "/strategy/investment/balanced6040",
+							"strategyType": "built_in",
+							"builtInStrategy": "fixed",
+							"displayName": "Balanced (60/40)",
+							"portfolioId": "/portfolio/balanced_60_40"
+						}
+					]
+				},
+				"annuities": {
+					"optimizationType": "none",
+					"newPurchases": {
+						"incomeAnnuities": [
+						],
+						"purchaseDetails": [
+						],
+						"extensions": {
+							"PDIAs": [
+							]
+						}
+					}
+				},
+				"existingAnnuities": {
+					"variableAnnuities": {
+						"optimizationType": "none",
+						"annuitizationDetails": [
+						]
+					},
+					"fixedDeferredAnnuities": {
+						"optimizationType": "none",
+						"annuitizationDetails": [
+						]
+					}
+				},
+				"taxTargetedDisbursals": {
+					"optimizationType": "one_of",
+					"options": [
+					]
+				},
+				"taxableAccountDisbursals": {
+					"optimizationType": "one_of",
+					"options": [
+					]
+				},
+				"withdrawalOrder": {
+					"optimizationType": "one_of",
+					"options": [
+					]
+				}
+			},
+			"plan": {
+				"name": "My Plan",
+				"safeIncome": false,
+				"parameters": {
+					"useFederalTaxBracket": true,
+					"stateEffectiveTaxRate": 10,
+					"legacyEffectiveTaxRate": 50,
+					"planStartYear": 2021,
+					"planStartMonth": 8,
+					"cmaId": "/cma/nm/20200510"
+				}
+			}
+		},
+		"createdAt": "2020-10-27T12:00:21.685690Z",
+		"effectiveParameters": {
+			"useFederalTaxBracket": true,
+			"federalTaxBracketYear": 2020,
+			"stateEffectiveTaxRate": 10,
+			"legacyEffectiveTaxRate": 50,
+			"planStartYear": 2021,
+			"planStartMonth": 8,
+			"cmaId": "/cma/nm/20200510"
+		},
+		"metrics": {
+			"successRate": 0.98,
+			"netLegacy": 508345,
+			"cumulativeShortfall": 0,
+			"shortfallYears": 0,
+			"selectedScenarioPath": 367
+		},
+		"strategy": {
+			"investments": {
+				"optimizationType": "one_of",
+				"options": [
+					{
+						"id": "/strategy/investment/balanced6040",
+						"strategyType": "built_in",
+						"builtInStrategy": "fixed",
+						"displayName": "Balanced (60/40)",
+						"portfolioId": "/portfolio/balanced_60_40"
+					}
+				]
+			},
+			"existingAnnuities": {
+				"variableAnnuities": {
+					"optimizationType": "none",
+					"annuitizationDetails": [
+					]
+				},
+				"fixedDeferredAnnuities": {
+					"optimizationType": "none",
+					"annuitizationDetails": [
+					]
+				}
+			},
+			"taxableAccountDisbursals": {
+				"optimizationType": "one_of",
+				"options": [
+					{
+						"strategyType": "built_in",
+						"builtInStrategy": "simple"
+					}
+				]
+			},
+			"withdrawalOrder": {
+				"optimizationType": "one_of",
+				"options": [
+					{
+						"strategyType": "built_in",
+						"builtInStrategy": "td_tf_t"
+					}
+				]
+			}
+		},
+		"summary": "This plan invests in the Balanced (60/40) portfolio.",
+		"name": "My Plan",
+		"output": {
+			"horizon": 27,
+			"real": {
+				"expenses": [
+					{
+						"expenseId": "/expense/base",
+						"amount": [
+							833,
+							2000,
+							2000,
+							2000,
+							2000,
+							2000,
+							2000,
+							2000,
+							2000,
+							2000,
+							2000,
+							2000,
+							2000,
+							1740,
+							1740,
+							1740,
+							1740,
+							1740,
+							1740,
+							1740,
+							1740,
+							1740,
+							1740,
+							1660,
+							1660,
+							1660,
+							1660
+						]
+					}
+				],
+				"income": [
+					{
+						"type": "pre_tax_income",
+						"amount": [
+							833,
+							2000,
+							2542,
+							2531,
+							2989,
+							2531,
+							4103,
+							4371,
+							2772,
+							4395,
+							4282,
+							3284,
+							3913,
+							4901,
+							3230,
+							3301,
+							5150,
+							3209,
+							3068,
+							4930,
+							7342,
+							3256,
+							5145,
+							3720,
+							11244,
+							5821,
+							6554
+						]
+					}
+				],
+				"accounts": [
+					{
+						"accountId": "NQ1",
+						"balance": [
+							24167,
+							35295,
+							44879,
+							53609,
+							66193,
+							69388,
+							91231,
+							113732,
+							122197,
+							149819,
+							176015,
+							167202,
+							186919,
+							218057,
+							236348,
+							251926,
+							287390,
+							280848,
+							267041,
+							291849,
+							341602,
+							329856,
+							355813,
+							329440,
+							396505,
+							421434,
+							459378
+						],
+						"withdrawal": [
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0
+						],
+						"deposit": [
+							4167,
+							10000,
+							9458,
+							9469,
+							9011,
+							9469,
+							7897,
+							7629,
+							9228,
+							12467,
+							12926,
+							13449,
+							12924,
+							12262,
+							14108,
+							14445,
+							13225,
+							14716,
+							14416,
+							12564,
+							10771,
+							14891,
+							13254,
+							14516,
+							7602,
+							13155,
+							12435
+						]
+					},
+					{
+						"accountId": "Q1",
+						"balance": [
+							100000,
+							101233,
+							99937,
+							97844,
+							100438,
+							93704,
+							105588,
+							114856,
+							115499,
+							119619,
+							123430,
+							107908,
+							105934,
+							108426,
+							105538,
+							100911,
+							102158,
+							90931,
+							79386,
+							75311,
+							77327,
+							68432,
+							64615,
+							55578,
+							56952,
+							53092,
+							50629
+						],
+						"withdrawal": [
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							4863,
+							5208,
+							4733,
+							4837,
+							5163,
+							5225,
+							5229,
+							5522,
+							5137,
+							4697,
+							4678,
+							5054,
+							4719,
+							4682,
+							4243,
+							4593,
+							4538,
+							4603
+						],
+						"deposit": [
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0
+						]
+					},
+					{
+						"accountId": "R1",
+						"balance": [
+							10000,
+							9885,
+							9904,
+							10081,
+							10017,
+							10343,
+							10545,
+							10521,
+							11304,
+							11801,
+							12888,
+							13403,
+							14233,
+							15185,
+							16341,
+							17087,
+							18092,
+							18322,
+							18497,
+							18144,
+							19168,
+							19877,
+							20132,
+							21206,
+							21671,
+							22548,
+							23652
+						],
+						"withdrawal": [
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0
+						],
+						"deposit": [
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0
+						]
+					}
+				],
+				"annuities": [
+					{
+						"annuityId": "exIncAnn1",
+						"amount": [
+							5000,
+							12000,
+							12000,
+							12000,
+							12000,
+							12000,
+							12000,
+							12000,
+							12000,
+							12000,
+							12000,
+							12000,
+							12000,
+							12000,
+							12113,
+							12518,
+							12853,
+							12787,
+							12786,
+							12816,
+							13059,
+							13427,
+							13717,
+							13994,
+							14253,
+							14438,
+							14386
+						]
+					}
+				],
+				"taxesAndFees": [
+					{
+						"type": "advisory_fees",
+						"amount": [
+							0,
+							2918,
+							2986,
+							3022,
+							3208,
+							3070,
+							3581,
+							4011,
+							4097,
+							4539,
+							4890,
+							4441,
+							4599,
+							4977,
+							5080,
+							5127,
+							5523,
+							5177,
+							4739,
+							4888,
+							5454,
+							5068,
+							5236,
+							4733,
+							5494,
+							5587,
+							5906
+						]
+					},
+					{
+						"type": "federal_tax",
+						"amount": [
+							0,
+							0,
+							51,
+							18,
+							293,
+							8,
+							943,
+							1049,
+							5,
+							953,
+							500,
+							0,
+							377,
+							1126,
+							79,
+							163,
+							1212,
+							59,
+							49,
+							1163,
+							2553,
+							136,
+							1252,
+							398,
+							4914,
+							1599,
+							1988
+						]
+					},
+					{
+						"type": "state_tax",
+						"amount": [
+							0,
+							0,
+							491,
+							513,
+							696,
+							522,
+							1161,
+							1322,
+							768,
+							1442,
+							1782,
+							1284,
+							1536,
+							2035,
+							1411,
+							1399,
+							2198,
+							1410,
+							1279,
+							2028,
+							3050,
+							1380,
+							2153,
+							1663,
+							4670,
+							2562,
+							2905
+						]
+					},
+					{
+						"type": "taxable_ordinary_income",
+						"amount": [
+							0,
+							1707,
+							4566,
+							5006,
+							5004,
+							5166,
+							5321,
+							6234,
+							7645,
+							8066,
+							14486,
+							12835,
+							12842,
+							12851,
+							13579,
+							12905,
+							13906,
+							13703,
+							12458,
+							12527,
+							15118,
+							13385,
+							14252,
+							16628,
+							16496,
+							19554,
+							22084
+						]
+					},
+					{
+						"type": "taxable_capital_gains",
+						"amount": [
+							0,
+							632,
+							340,
+							121,
+							1953,
+							57,
+							6284,
+							6991,
+							31,
+							6355,
+							3333,
+							0,
+							2515,
+							7503,
+							529,
+							1083,
+							8078,
+							393,
+							329,
+							7751,
+							15377,
+							418,
+							7281,
+							1,
+							30200,
+							6062,
+							6969
+						]
+					}
+				],
+				"rmd": [
+					{
+						"memberId": "/member/peter",
+						"amount": [
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							4863,
+							5208,
+							4733,
+							4837,
+							5163,
+							5225,
+							5229,
+							5522,
+							5137,
+							4697,
+							4678,
+							5054,
+							4719,
+							4682,
+							4243,
+							4593,
+							4538,
+							4603
+						]
+					},
+					{
+						"memberId": "/member/lisa",
+						"amount": [
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0
+						]
+					}
+				],
+				"extensions": {
+					"lifeInsurancePolicies": [
+					],
+					"taxesAndFees": [
+						{
+							"type": "advisory_fees",
+							"amount": [
+								0,
+								1689,
+								1672,
+								1642,
+								1679,
+								1572,
+								1749,
+								1876,
+								1885,
+								2008,
+								2064,
+								1846,
+								1820,
+								1859,
+								1820,
+								1757,
+								1778,
+								1612,
+								1411,
+								1342,
+								1382,
+								1227,
+								1163,
+								1004,
+								1033,
+								967,
+								927
+							]
+						}
+					]
+				}
+			},
+			"nominal": {
+				"expenses": [
+					{
+						"expenseId": "/expense/base",
+						"amount": [
+							833,
+							2005,
+							2069,
+							2161,
+							2243,
+							2254,
+							2244,
+							2242,
+							2209,
+							2199,
+							2197,
+							2171,
+							2133,
+							1790,
+							1724,
+							1668,
+							1625,
+							1633,
+							1633,
+							1629,
+							1599,
+							1555,
+							1522,
+							1423,
+							1398,
+							1380,
+							1385
+						]
+					}
+				],
+				"income": [
+					{
+						"type": "pre_tax_income",
+						"amount": [
+							833,
+							2005,
+							2630,
+							2735,
+							3351,
+							2852,
+							4604,
+							4901,
+							3062,
+							4832,
+							4704,
+							3564,
+							4173,
+							5042,
+							3200,
+							3165,
+							4808,
+							3011,
+							2879,
+							4616,
+							6747,
+							2910,
+							4501,
+							3190,
+							9467,
+							4838,
+							5467
+						]
+					}
+				],
+				"accounts": [
+					{
+						"accountId": "NQ1",
+						"balance": [
+							24167,
+							35385,
+							46436,
+							57925,
+							74229,
+							78189,
+							102376,
+							127521,
+							134966,
+							164707,
+							193384,
+							181491,
+							199359,
+							224337,
+							234134,
+							241498,
+							268325,
+							263567,
+							250621,
+							273255,
+							313891,
+							294792,
+							311279,
+							282498,
+							333829,
+							350262,
+							383195
+						],
+						"withdrawal": [
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0
+						],
+						"deposit": [
+							4167,
+							10026,
+							9786,
+							10232,
+							10105,
+							10670,
+							8862,
+							8554,
+							10192,
+							13706,
+							14202,
+							14599,
+							13784,
+							12615,
+							13976,
+							13848,
+							12347,
+							13810,
+							13529,
+							11763,
+							9897,
+							13308,
+							11595,
+							12448,
+							6400,
+							10934,
+							10373
+						]
+					},
+					{
+						"accountId": "Q1",
+						"balance": [
+							100000,
+							101491,
+							103403,
+							105721,
+							112631,
+							105588,
+							118487,
+							128781,
+							127568,
+							131506,
+							135611,
+							117130,
+							112984,
+							111548,
+							104549,
+							96734,
+							95381,
+							85336,
+							74504,
+							70513,
+							71054,
+							61158,
+							56527,
+							47659,
+							47950,
+							44126,
+							42233
+						],
+						"withdrawal": [
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							5346,
+							5722,
+							5137,
+							5159,
+							5312,
+							5176,
+							5012,
+							5156,
+							4821,
+							4409,
+							4380,
+							4644,
+							4218,
+							4096,
+							3638,
+							3867,
+							3771,
+							3839
+						],
+						"deposit": [
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0
+						]
+					},
+					{
+						"accountId": "R1",
+						"balance": [
+							10000,
+							9910,
+							10248,
+							10892,
+							11233,
+							11655,
+							11833,
+							11797,
+							12485,
+							12974,
+							14160,
+							14548,
+							15180,
+							15622,
+							16188,
+							16380,
+							16892,
+							17195,
+							17360,
+							16988,
+							17613,
+							17764,
+							17612,
+							18184,
+							18246,
+							18740,
+							19730
+						],
+						"withdrawal": [
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0
+						],
+						"deposit": [
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0
+						]
+					}
+				],
+				"annuities": [
+					{
+						"annuityId": "exIncAnn1",
+						"amount": [
+							5000,
+							12031,
+							12416,
+							12966,
+							13457,
+							13522,
+							13466,
+							13455,
+							13254,
+							13193,
+							13184,
+							13026,
+							12799,
+							12346,
+							12000,
+							12000,
+							12000,
+							12000,
+							12000,
+							12000,
+							12000,
+							12000,
+							12000,
+							12000,
+							12000,
+							12000,
+							12000
+						]
+					}
+				],
+				"taxesAndFees": [
+					{
+						"type": "advisory_fees",
+						"amount": [
+							0,
+							2925,
+							3090,
+							3266,
+							3598,
+							3459,
+							4018,
+							4497,
+							4525,
+							4991,
+							5372,
+							4820,
+							4906,
+							5120,
+							5032,
+							4915,
+							5157,
+							4858,
+							4447,
+							4576,
+							5011,
+							4529,
+							4581,
+							4059,
+							4626,
+							4643,
+							4926
+						]
+					},
+					{
+						"type": "federal_tax",
+						"amount": [
+							0,
+							0,
+							53,
+							20,
+							328,
+							10,
+							1058,
+							1176,
+							5,
+							1048,
+							549,
+							0,
+							402,
+							1158,
+							79,
+							156,
+							1131,
+							55,
+							46,
+							1089,
+							2346,
+							121,
+							1095,
+							341,
+							4137,
+							1329,
+							1659
+						]
+					},
+					{
+						"type": "state_tax",
+						"amount": [
+							0,
+							0,
+							508,
+							554,
+							780,
+							588,
+							1302,
+							1483,
+							848,
+							1585,
+							1958,
+							1393,
+							1638,
+							2094,
+							1398,
+							1341,
+							2053,
+							1323,
+							1200,
+							1899,
+							2802,
+							1234,
+							1884,
+							1426,
+							3932,
+							2129,
+							2424
+						]
+					},
+					{
+						"type": "taxable_ordinary_income",
+						"amount": [
+							0,
+							1711,
+							4725,
+							5409,
+							5612,
+							5821,
+							5971,
+							6990,
+							8444,
+							8867,
+							15915,
+							13932,
+							13696,
+							13221,
+							13452,
+							12371,
+							12984,
+							12860,
+							11692,
+							11729,
+							13892,
+							11962,
+							12468,
+							14259,
+							13889,
+							16251,
+							18422
+						]
+					},
+					{
+						"type": "taxable_capital_gains",
+						"amount": [
+							0,
+							633,
+							352,
+							131,
+							2190,
+							64,
+							7052,
+							7838,
+							34,
+							6987,
+							3662,
+							0,
+							2682,
+							7719,
+							524,
+							1038,
+							7542,
+							369,
+							308,
+							7257,
+							14130,
+							374,
+							6370,
+							1,
+							25426,
+							5038,
+							5813
+						]
+					}
+				],
+				"rmd": [
+					{
+						"memberId": "/member/peter",
+						"amount": [
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							5346,
+							5722,
+							5137,
+							5159,
+							5312,
+							5176,
+							5012,
+							5156,
+							4821,
+							4409,
+							4380,
+							4644,
+							4218,
+							4096,
+							3638,
+							3867,
+							3771,
+							3839
+						]
+					},
+					{
+						"memberId": "/member/lisa",
+						"amount": [
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0
+						]
+					}
+				],
+				"extensions": {
+					"lifeInsurancePolicies": [
+					],
+					"taxesAndFees": [
+						{
+							"type": "advisory_fees",
+							"amount": [
+								0,
+								1694,
+								1730,
+								1774,
+								1882,
+								1771,
+								1963,
+								2103,
+								2082,
+								2207,
+								2268,
+								2003,
+								1941,
+								1912,
+								1803,
+								1684,
+								1660,
+								1513,
+								1324,
+								1256,
+								1270,
+								1097,
+								1017,
+								861,
+								869,
+								804,
+								773
+							]
+						}
+					]
+				}
+			}
+		}
+	},
+	"actualsAndBalances": {
+		"accounts": [
+			{
+				"id": "NQ1",
+				"taxType": "taxable",
+				"displayName": "NQ1",
+				"balance": 40000,
+				"costBasis": 75,
+				"currentAllocationPortfolioId": "/portfolio/balanced_50_50",
+				"extensions": {
+					"type": "brokerage",
+					"costBasisAmount": 4000
+				}
+			},
+			{
+				"id": "Q1",
+				"taxType": "tax_deferred",
+				"displayName": "Q1",
+				"memberId": "/member/peter",
+				"balance": 20000,
+				"rmdWithdrawalMethodology": "cumulative_sequential",
+				"currentAllocationPortfolioId": "/portfolio/balanced_50_50"
+			},
+			{
+				"id": "R1",
+				"taxType": "tax_free",
+				"displayName": "R1",
+				"memberId": "/member/peter",
+				"balance": 10000,
+				"currentAllocationPortfolioId": "/portfolio/balanced_50_50"
+			}
+		],
+		"accountDetails": [
+			{
+				"accountId": "NQ1",
+				"lots": [
+					{
+						"id": "/lot/1",
+						"tickerSymbol": "EFA",
+						"quantity": 50.0,
+						"pricePer": 100,
+						"costBasisAmountPer": 40,
+						"tradeDate": {
+							"year": 2001,
+							"month": 11,
+							"dayOfMonth": 25
+						}
+					}
+				]
+			},
+			{
+				"accountId": "Q1",
+				"pendingRMDAmount": 2000
+			},
+			{
+				"accountId": "R1",
+				"pendingRMDAmount": 1000
+			}
+		],
+		"existingIncomeAnnuities": [
+			{
+				"id": "ABExInA1",
+				"displayName": "ABExisting IncomA1",
+				"amount": 200
+			}
+		],
+		"fixedDeferredAnnuities": [
+			{
+				"id": "ABFda1",
+				"displayName": "ABExisting FA1",
+				"memberId": "/member/peter",
+				"growthPhaseYears": 1,
+				"fixedRate": 10.0,
+				"incomePayoutRate": 4.2,
+				"variation": {
+					"type": "phased"
+				},
+				"contractValueAtPlanStart": 500,
+				"originalPurchaseAmount": 50,
+				"taxType": "taxable"
+			}
+		],
+		"variableAnnuities": [
+			{
+				"id": "VA_NQ",
+				"displayName": "Peter VA1",
+				"growthPhaseYears": 0,
+				"compoundedReturn": 0,
+				"incomePayoutRate": 4.2,
+				"mortExpAdminFees": 0.1,
+				"riderFees": 0,
+				"assetAllocationPortfolioId": "/portfolio/conservative_20_80",
+				"contractValueAtPlanStart": 10000,
+				"incomeBaseAtPlanStart": 0,
+				"taxType": "taxable",
+				"memberId": "/member/peter",
+				"originalPurchaseAmount": 3000,
+				"extensions": {
+					"portfolioExpenses": 0.01,
+					"guaranteedBase": false,
+					"rmdsIfTaxDeferred": true,
+					"alternativeTaxation": true
+				}
+			}
+		],
+		"previousYearTaxes": 0,
+		"taxTargetedRate": 15
+	},
+	"supplemental": {
+		"assetClassMapping": {
+			"EFA": {
+				"LC": 3,
+				"FI": 15.2,
+				"SC": 6.6,
+				"COM": 4.6,
+				"ID": 17.9,
+				"CA": 1.6,
+				"EM": 11.2,
+				"MC": 37.3,
+				"RE": 2.6
+			},
+			"PFR": {
+				"LC": 100.0
+			}
+		}
+	}
+}

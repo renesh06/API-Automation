@@ -1,0 +1,327 @@
+{
+	"version": 1,
+	"household": {
+		"id": "/household/bailey",
+		"displayName": "Bailey",
+		"members": [
+			{
+				"id": "/member/george",
+				"firstName": "George",
+				"lastName": "Bailey",
+				"birthYear": 1957,
+				"birthMonth": 2,
+				"birthDayOfMonth": 19,
+				"gender": "M",
+				"lifespanAge": 92
+			},
+			{
+				"id": "/member/mary",
+				"firstName": "Mary",
+				"lastName": "Bailey",
+				"birthYear": 1958,
+				"birthMonth": 3,
+				"birthDayOfMonth": 29,
+				"gender": "F",
+				"lifespanAge": 97
+			}
+		],
+		"preferences": {
+			"maxAnnuitization": 10,
+			"riskMappedPortfolioId": "/portfolio/balanced_60_40"
+		},
+		"expenses": [
+			{
+				"id": "/expense/desired_spending",
+				"displayName": "Desired Spending",
+				"desiredSpending": true,
+				"type": "living",
+				"frequency": "annual",
+				"amount": 4100,
+				"start": {
+					"type": "event",
+					"event": "first_retirement"
+				},
+				"duration": {
+					"type": "event",
+					"event": "plan_horizon"
+				},
+				"variation": {
+					"type": "phased"
+				}
+			}
+		],
+		"accounts": [
+			{
+				"id": "NQ1",
+				"displayName": "BrokerageNQ1",
+				"taxType": "taxable",
+				"balance": 100000,
+				"costBasis": 75,
+				"extensions": {
+					"type": "brokerage"
+				},
+				"currentAllocationPortfolioId":"/portfolio/conservative_0_100"
+			},
+			{
+				"id": "GQ1",
+				"displayName": "George Qual1",
+				"taxType": "tax_deferred",
+				"memberId": "/member/george",
+				"balance": 100000,
+				"rmdWithdrawalMethodology": "pro_rata",
+				"extensions": {
+					"type": "brokerage"
+				},
+				"currentAllocationPortfolioId":"/portfolio/conservative_20_80"
+			},
+			{
+				"id": "LQ1",
+				"displayName": "mary Qual1",
+				"taxType": "tax_deferred",
+				"memberId": "/member/mary",
+				"balance": 10000,
+				"rmdWithdrawalMethodology": "pro_rata",
+				"extensions": {
+					"type": "brokerage"
+				},
+				"currentAllocationPortfolioId":"/portfolio/conservative_20_80"
+			},
+			{
+				"id": "roth1",
+				"displayName": "George Roth",
+				"taxType": "tax_free",
+				"memberId": "/member/george",
+				"balance": 100000,
+				"extensions": {
+					"type": "brokerage"
+				},
+				"currentAllocationPortfolioId":"/portfolio/conservative_20_80"
+			},
+			{
+				"id": "roth2",
+				"displayName": "mary Roth",
+				"taxType": "tax_free",
+				"memberId": "/member/mary",
+				"balance": 100000,
+				"extensions": {
+					"type": "brokerage"
+				},
+				"currentAllocationPortfolioId":"/portfolio/conservative_20_80"
+			}
+		]
+	},
+	"strategies": {
+		"investments": {
+			"optimizationType": "one_of",
+			"options": [
+				{
+					"id": "Cust_Strategies_001",
+					"strategyType": "built_in",
+					"builtInStrategy": "simple",
+					"displayName": "Strategies WT Glide 1",
+					"simpleAccountStrategies": [
+						{
+							"accountId": "NQ1",
+							"simpleGlide":
+								{
+  								"startingPortfolioId": "/portfolio/balanced_60_40",
+  								"stepDownPeriodYears": 10,
+  								"lowestPortfolioId": "/portfolio/conservative_10_90"
+								}
+						},
+						{
+							"accountId": "GQ1",
+							"simpleGlide":
+								{
+  								"startingPortfolioId": "/portfolio/aggressive_70_30",
+  								"stepDownPeriodYears": 10,
+  								"lowestPortfolioId": "/portfolio/conservative_10_90"
+								}
+						},
+						{
+							"accountId": "LQ1",
+							"simpleGlide":
+								{
+  								"startingPortfolioId": "/portfolio/aggressive_80_20",
+  								"stepDownPeriodYears": 10,
+  								"lowestPortfolioId": "/portfolio/conservative_10_90"
+								}
+						},
+						{
+							"accountId": "roth1",
+							"simpleGlide":
+								{
+  								"startingPortfolioId": "/portfolio/very_aggressive_90_10",
+  								"stepDownPeriodYears": 10,
+  								"lowestPortfolioId": "/portfolio/conservative_10_90"
+								}
+						},
+						{
+							"accountId": "roth2",
+							"simpleGlide":
+								{
+  								"startingPortfolioId": "/portfolio/very_aggressive_98_2",
+  								"stepDownPeriodYears": 10,
+  								"lowestPortfolioId": "/portfolio/conservative_10_90"
+								}
+						}
+					]
+				},
+				{
+					"id": "Cust_Strategies_002",
+					"strategyType": "built_in",
+					"builtInStrategy": "simple",
+					"displayName": "Strategies W Glide 2",
+					"simpleAccountStrategies": [
+						{
+							"accountId": "NQ1",
+							"simpleGlide":
+								{
+  								"startingPortfolioId": "/portfolio/balanced_60_40",
+  								"stepDownPeriodYears": 5,
+  								"lowestPortfolioId": "/portfolio/conservative_10_90"
+								}
+						},
+						{
+							"accountId": "GQ1",
+							"simpleGlide":
+								{
+  								"startingPortfolioId": "/portfolio/aggressive_70_30",
+  								"stepDownPeriodYears": 40,
+  								"lowestPortfolioId": "/portfolio/conservative_10_90"
+								}
+						},
+						{
+							"accountId": "LQ1",
+							"simpleGlide":
+								{
+  								"startingPortfolioId": "/portfolio/aggressive_80_20",
+  								"stepDownPeriodYears": 40,
+  								"lowestPortfolioId": "/portfolio/conservative_10_90"
+								}
+						},
+						{
+							"accountId": "roth1",
+							"simpleGlide":
+								{
+  								"startingPortfolioId": "/portfolio/very_aggressive_90_10",
+  								"stepDownPeriodYears": 40,
+  								"lowestPortfolioId": "/portfolio/conservative_10_90"
+								}
+						},
+						{
+							"accountId": "roth2",
+							"simpleGlide":
+								{
+  								"startingPortfolioId": "/portfolio/very_aggressive_98_2",
+  								"stepDownPeriodYears": 40,
+  								"lowestPortfolioId": "/portfolio/conservative_10_90"
+								}
+						}
+					]
+				},
+				{
+					"id": "Cust_Strategies_003",
+					"strategyType": "built_in",
+					"builtInStrategy": "simple",
+					"displayName": "Strategies WT Glide 3",
+					"simpleAccountStrategies": [
+						{
+							"accountId": "NQ1",
+							"portfolioId": "/portfolio/very_aggressive_90_10"
+						},
+						{
+							"accountId": "GQ1",
+							"portfolioId": "/portfolio/conservative_10_90"
+						},
+						{
+							"accountId": "LQ1",
+							"portfolioId": "/portfolio/aggressive_80_20"
+						},
+						{
+							"accountId": "roth1",
+							"portfolioId": "/portfolio/balanced_50_50"
+						},
+						{
+							"accountId": "roth2",
+							"portfolioId": "/portfolio/very_aggressive_98_2"
+						}
+					]
+				},
+				{
+					"id": "Cust_Strategies_004",
+					"strategyType": "built_in",
+					"builtInStrategy": "simple",
+					"displayName": "Strategies WT Glide 4",
+					"simpleAccountStrategies": [
+						{
+							"accountId": "NQ1",
+							"portfolioId": "/portfolio/conservative_0_100"
+						},
+						{
+							"accountId": "GQ1",
+							"portfolioId": "/portfolio/very_aggressive_90_10"
+						},
+						{
+							"accountId": "LQ1",
+							"portfolioId": "/portfolio/conservative_20_80"
+						},
+						{
+							"accountId": "roth1",
+							"portfolioId": "/portfolio/very_aggressive_90_10"
+						},
+						{
+							"accountId": "roth2",
+							"portfolioId": "/portfolio/balanced_60_40"
+						}
+					]
+				},
+				{
+					"id": "Cust_Strategies_005",
+					"strategyType": "built_in",
+					"builtInStrategy": "simple",
+					"displayName": "Strategies WT Glide 5",
+					"simpleAccountStrategies": [
+						{
+							"accountId": "NQ1",
+							"portfolioId": "/portfolio/conservative_0_100"
+						},
+						{
+							"accountId": "GQ1",
+							"portfolioId": "/portfolio/conservative_10_90"
+						},
+						{
+							"accountId": "LQ1",
+							"portfolioId": "/portfolio/conservative_20_80"
+						},
+						{
+							"accountId": "roth1",
+							"portfolioId": "/portfolio/balanced_50_50"
+						},
+						{
+							"accountId": "roth2",
+							"portfolioId": "/portfolio/balanced_60_40"
+						}
+					]
+				}
+				
+			]
+		}
+	},
+	"plan": {
+		"name": "Aida Safe Plan",
+		"safeIncome": false,
+		"parameters": {
+			"useFederalTaxBracket": true,
+			"stateEffectiveTaxRate": 10,
+			"legacyEffectiveTaxRate": 0,
+			"planStartYear": 2021,
+			"planStartMonth": 1,
+			"cmaId": "/cma/nm/20200510"
+		},
+		"extensions": {
+			"customer": "NM",
+			"version": 1
+		}
+	}
+}
